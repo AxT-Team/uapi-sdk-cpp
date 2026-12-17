@@ -12,7 +12,7 @@
 /*
  * Post_text_markdown_to_pdf_503_response_oneOf_1.h
  *
- * 
+ * 渲染器暂时不可用
  */
 
 #ifndef ORG_OPENAPITOOLS_CLIENT_MODEL_Post_text_markdown_to_pdf_503_response_oneOf_1_H_
@@ -30,6 +30,9 @@ namespace model {
 
 
 
+/// <summary>
+/// 渲染器暂时不可用
+/// </summary>
 class  Post_text_markdown_to_pdf_503_response_oneOf_1
     : public ModelBase
 {

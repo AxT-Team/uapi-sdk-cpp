@@ -59,12 +59,12 @@ void Post_image_ocr_400_response::toMultipart(std::shared_ptr<MultipartFormData>
     }, m_variantValue);
 }
 
-template bool Post_image_ocr_400_response::fromJson<Base64_____>(const web::json::value& json);
-template bool Post_image_ocr_400_response::fromMultiPart<Base64_____>(std::shared_ptr<MultipartFormData> multipart, const utility::string_t& namePrefix);
 template bool Post_image_ocr_400_response::fromJson<Post_image_ocr_400_response_oneOf>(const web::json::value& json);
 template bool Post_image_ocr_400_response::fromMultiPart<Post_image_ocr_400_response_oneOf>(std::shared_ptr<MultipartFormData> multipart, const utility::string_t& namePrefix);
 template bool Post_image_ocr_400_response::fromJson<Post_image_ocr_400_response_oneOf_1>(const web::json::value& json);
 template bool Post_image_ocr_400_response::fromMultiPart<Post_image_ocr_400_response_oneOf_1>(std::shared_ptr<MultipartFormData> multipart, const utility::string_t& namePrefix);
+template bool Post_image_ocr_400_response::fromJson<Post_image_ocr_400_response_oneOf_2>(const web::json::value& json);
+template bool Post_image_ocr_400_response::fromMultiPart<Post_image_ocr_400_response_oneOf_2>(std::shared_ptr<MultipartFormData> multipart, const utility::string_t& namePrefix);
 
 }
 }

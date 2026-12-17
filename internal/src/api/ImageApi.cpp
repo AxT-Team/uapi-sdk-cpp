@@ -48,7 +48,7 @@ pplx::task<std::shared_ptr<HttpContent>> ImageApi::getAvatarGravatar(boost::opti
     std::map<utility::string_t, std::shared_ptr<HttpContent>> localVarFileParams;
 
     std::unordered_set<utility::string_t> localVarResponseHttpContentTypes;
-    localVarResponseHttpContentTypes.insert( utility::conversions::to_string_t("image/png") );
+    localVarResponseHttpContentTypes.insert( utility::conversions::to_string_t("image/*") );
     localVarResponseHttpContentTypes.insert( utility::conversions::to_string_t("application/json") );
 
     utility::string_t localVarResponseHttpContentType;
@@ -164,7 +164,7 @@ pplx::task<std::shared_ptr<HttpContent>> ImageApi::getAvatarGravatar(boost::opti
         return localVarResult;
     });
 }
-pplx::task<std::shared_ptr<HttpContent>> ImageApi::getImageBingDaily(boost::optional<utility::string_t> date, boost::optional<bool> random, boost::optional<utility::string_t> resolution, boost::optional<utility::string_t> format) const
+pplx::task<std::shared_ptr<HttpContent>> ImageApi::getImageBingDaily(boost::optional<utility::string_t> date, boost::optional<bool> random, boost::optional<utility::string_t> resolution, boost::optional<utility::string_t> market, boost::optional<utility::string_t> format) const
 {
 
 
@@ -177,7 +177,7 @@ pplx::task<std::shared_ptr<HttpContent>> ImageApi::getImageBingDaily(boost::opti
     std::map<utility::string_t, std::shared_ptr<HttpContent>> localVarFileParams;
 
     std::unordered_set<utility::string_t> localVarResponseHttpContentTypes;
-    localVarResponseHttpContentTypes.insert( utility::conversions::to_string_t("image/jpeg") );
+    localVarResponseHttpContentTypes.insert( utility::conversions::to_string_t("image/webp") );
     localVarResponseHttpContentTypes.insert( utility::conversions::to_string_t("application/json") );
 
     utility::string_t localVarResponseHttpContentType;
@@ -218,6 +218,10 @@ pplx::task<std::shared_ptr<HttpContent>> ImageApi::getImageBingDaily(boost::opti
     if (resolution)
     {
         localVarQueryParams[utility::conversions::to_string_t("resolution")] = ApiClient::parameterToString(*resolution);
+    }
+    if (market)
+    {
+        localVarQueryParams[utility::conversions::to_string_t("market")] = ApiClient::parameterToString(*market);
     }
     if (format)
     {
@@ -813,7 +817,7 @@ pplx::task<std::shared_ptr<HttpContent>> ImageApi::postImageCompress(std::shared
     std::map<utility::string_t, std::shared_ptr<HttpContent>> localVarFileParams;
 
     std::unordered_set<utility::string_t> localVarResponseHttpContentTypes;
-    localVarResponseHttpContentTypes.insert( utility::conversions::to_string_t("image/png") );
+    localVarResponseHttpContentTypes.insert( utility::conversions::to_string_t("image/*") );
     localVarResponseHttpContentTypes.insert( utility::conversions::to_string_t("application/json") );
 
     utility::string_t localVarResponseHttpContentType;
@@ -1212,6 +1216,173 @@ pplx::task<std::shared_ptr<Post_image_frombase64_200_response>> ImageApi::postIm
         {
             throw ApiException(500
                 , utility::conversions::to_string_t("error calling postImageFrombase64: unsupported response type"));
+        }
+
+        return localVarResult;
+    });
+}
+pplx::task<std::shared_ptr<Post_image_matting_200_response>> ImageApi::postImageMatting(boost::optional<utility::string_t> backgroundColor, boost::optional<int32_t> featherPx, boost::optional<std::shared_ptr<HttpContent>> file, boost::optional<utility::string_t> imageBase64, boost::optional<utility::string_t> imageName, boost::optional<int32_t> jpegQuality, boost::optional<utility::string_t> model, boost::optional<utility::string_t> outFormat, boost::optional<utility::string_t> output, boost::optional<double> threshold, boost::optional<utility::string_t> url) const
+{
+
+
+    std::shared_ptr<const ApiConfiguration> localVarApiConfiguration( m_ApiClient->getConfiguration() );
+    utility::string_t localVarPath = utility::conversions::to_string_t("/image/matting");
+
+    std::map<utility::string_t, utility::string_t> localVarQueryParams;
+    std::map<utility::string_t, utility::string_t> localVarHeaderParams( localVarApiConfiguration->getDefaultHeaders() );
+    std::map<utility::string_t, utility::string_t> localVarFormParams;
+    std::map<utility::string_t, std::shared_ptr<HttpContent>> localVarFileParams;
+
+    std::unordered_set<utility::string_t> localVarResponseHttpContentTypes;
+    localVarResponseHttpContentTypes.insert( utility::conversions::to_string_t("application/json") );
+
+    utility::string_t localVarResponseHttpContentType;
+
+    // use JSON if possible
+    if ( localVarResponseHttpContentTypes.size() == 0 )
+    {
+        localVarResponseHttpContentType = utility::conversions::to_string_t("application/json");
+    }
+    // JSON
+    else if ( localVarResponseHttpContentTypes.find(utility::conversions::to_string_t("application/json")) != localVarResponseHttpContentTypes.end() )
+    {
+        localVarResponseHttpContentType = utility::conversions::to_string_t("application/json");
+    }
+    // multipart formdata
+    else if( localVarResponseHttpContentTypes.find(utility::conversions::to_string_t("multipart/form-data")) != localVarResponseHttpContentTypes.end() )
+    {
+        localVarResponseHttpContentType = utility::conversions::to_string_t("multipart/form-data");
+    }
+    else
+    {
+        throw ApiException(400, utility::conversions::to_string_t("ImageApi->postImageMatting does not produce any supported media type"));
+    }
+
+    localVarHeaderParams[utility::conversions::to_string_t("Accept")] = localVarResponseHttpContentType;
+
+    std::unordered_set<utility::string_t> localVarConsumeHttpContentTypes;
+    localVarConsumeHttpContentTypes.insert( utility::conversions::to_string_t("multipart/form-data") );
+
+    if (backgroundColor)
+    {
+        localVarFormParams[ utility::conversions::to_string_t("background_color") ] = ApiClient::parameterToString(*backgroundColor);
+    }
+    if (featherPx)
+    {
+        localVarFormParams[ utility::conversions::to_string_t("feather_px") ] = ApiClient::parameterToString(*featherPx);
+    }
+    if (file && *file != nullptr)
+    {
+        localVarFileParams[ utility::conversions::to_string_t("file") ] = *file;
+    }
+    if (imageBase64)
+    {
+        localVarFormParams[ utility::conversions::to_string_t("image_base64") ] = ApiClient::parameterToString(*imageBase64);
+    }
+    if (imageName)
+    {
+        localVarFormParams[ utility::conversions::to_string_t("image_name") ] = ApiClient::parameterToString(*imageName);
+    }
+    if (jpegQuality)
+    {
+        localVarFormParams[ utility::conversions::to_string_t("jpeg_quality") ] = ApiClient::parameterToString(*jpegQuality);
+    }
+    if (model)
+    {
+        localVarFormParams[ utility::conversions::to_string_t("model") ] = ApiClient::parameterToString(*model);
+    }
+    if (outFormat)
+    {
+        localVarFormParams[ utility::conversions::to_string_t("out_format") ] = ApiClient::parameterToString(*outFormat);
+    }
+    if (output)
+    {
+        localVarFormParams[ utility::conversions::to_string_t("output") ] = ApiClient::parameterToString(*output);
+    }
+    if (threshold)
+    {
+        localVarFormParams[ utility::conversions::to_string_t("threshold") ] = ApiClient::parameterToString(*threshold);
+    }
+    if (url)
+    {
+        localVarFormParams[ utility::conversions::to_string_t("url") ] = ApiClient::parameterToString(*url);
+    }
+
+    std::shared_ptr<IHttpBody> localVarHttpBody;
+    utility::string_t localVarRequestHttpContentType;
+
+    // use JSON if possible
+    if ( localVarConsumeHttpContentTypes.size() == 0 || localVarConsumeHttpContentTypes.find(utility::conversions::to_string_t("application/json")) != localVarConsumeHttpContentTypes.end() )
+    {
+        localVarRequestHttpContentType = utility::conversions::to_string_t("application/json");
+    }
+    // multipart formdata
+    else if( localVarConsumeHttpContentTypes.find(utility::conversions::to_string_t("multipart/form-data")) != localVarConsumeHttpContentTypes.end() )
+    {
+        localVarRequestHttpContentType = utility::conversions::to_string_t("multipart/form-data");
+    }
+    else if (localVarConsumeHttpContentTypes.find(utility::conversions::to_string_t("application/x-www-form-urlencoded")) != localVarConsumeHttpContentTypes.end())
+    {
+        localVarRequestHttpContentType = utility::conversions::to_string_t("application/x-www-form-urlencoded");
+    }
+    else
+    {
+        throw ApiException(415, utility::conversions::to_string_t("ImageApi->postImageMatting does not consume any supported media type"));
+    }
+
+
+    return m_ApiClient->callApi(localVarPath, utility::conversions::to_string_t("POST"), localVarQueryParams, localVarHttpBody, localVarHeaderParams, localVarFormParams, localVarFileParams, localVarRequestHttpContentType)
+    .then([=, this](web::http::http_response localVarResponse)
+    {
+        if (m_ApiClient->getResponseHandler())
+        {
+            m_ApiClient->getResponseHandler()(localVarResponse.status_code(), localVarResponse.headers());
+        }
+
+        // 1xx - informational : OK
+        // 2xx - successful       : OK
+        // 3xx - redirection   : OK
+        // 4xx - client error  : not OK
+        // 5xx - client error  : not OK
+        if (localVarResponse.status_code() >= 400)
+        {
+            throw ApiException(localVarResponse.status_code()
+                , utility::conversions::to_string_t("error calling postImageMatting: ") + localVarResponse.reason_phrase()
+                , std::make_shared<std::stringstream>(localVarResponse.extract_utf8string(true).get()));
+        }
+
+        // check response content type
+        if(localVarResponse.headers().has(utility::conversions::to_string_t("Content-Type")))
+        {
+            utility::string_t localVarContentType = localVarResponse.headers()[utility::conversions::to_string_t("Content-Type")];
+            if( localVarContentType.find(localVarResponseHttpContentType) == std::string::npos )
+            {
+                throw ApiException(500
+                    , utility::conversions::to_string_t("error calling postImageMatting: unexpected response type: ") + localVarContentType
+                    , std::make_shared<std::stringstream>(localVarResponse.extract_utf8string(true).get()));
+            }
+        }
+
+        return localVarResponse.extract_string();
+    })
+    .then([=, this](utility::string_t localVarResponse)
+    {
+        std::shared_ptr<Post_image_matting_200_response> localVarResult(new Post_image_matting_200_response());
+
+        if(localVarResponseHttpContentType == utility::conversions::to_string_t("application/json"))
+        {
+            web::json::value localVarJson = web::json::value::parse(localVarResponse);
+
+            ModelBase::fromJson(localVarJson, localVarResult);
+        }
+        // else if(localVarResponseHttpContentType == utility::conversions::to_string_t("multipart/form-data"))
+        // {
+        // TODO multipart response parsing
+        // }
+        else
+        {
+            throw ApiException(500
+                , utility::conversions::to_string_t("error calling postImageMatting: unsupported response type"));
         }
 
         return localVarResult;
@@ -1767,7 +1938,7 @@ pplx::task<std::shared_ptr<HttpContent>> ImageApi::postImageSvg(boost::optional<
     std::map<utility::string_t, std::shared_ptr<HttpContent>> localVarFileParams;
 
     std::unordered_set<utility::string_t> localVarResponseHttpContentTypes;
-    localVarResponseHttpContentTypes.insert( utility::conversions::to_string_t("image/png") );
+    localVarResponseHttpContentTypes.insert( utility::conversions::to_string_t("image/*") );
     localVarResponseHttpContentTypes.insert( utility::conversions::to_string_t("application/json") );
 
     utility::string_t localVarResponseHttpContentType;

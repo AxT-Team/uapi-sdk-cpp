@@ -24,10 +24,10 @@
 
 #include "CppRestOpenAPIClient/model/Post_text_markdown_to_pdf_400_response_oneOf.h"
 #include "CppRestOpenAPIClient/model/Post_text_markdown_to_html_400_response_oneOf.h"
-#include "CppRestOpenAPIClient/model/___Markdown___.h"
-#include "CppRestOpenAPIClient/model/_____HTML.h"
+#include "CppRestOpenAPIClient/model/Post_text_markdown_to_pdf_400_response_oneOf_4.h"
 #include <cpprest/details/basic_types.h>
 #include "CppRestOpenAPIClient/model/Post_text_markdown_to_pdf_400_response_oneOf_1.h"
+#include "CppRestOpenAPIClient/model/Post_text_markdown_to_html_400_response_oneOf_1.h"
 #include "CppRestOpenAPIClient/model/Post_text_markdown_to_pdf_400_response_oneOf_2.h"
 #include "CppRestOpenAPIClient/model/Post_text_markdown_to_pdf_400_response_oneOf_3.h"
 
@@ -79,7 +79,7 @@ public:
     /////////////////////////////////////////////
     /// Post_text_markdown_to_pdf_400_response members
 
-    using VariantType = std::variant<Post_text_markdown_to_html_400_response_oneOf, Post_text_markdown_to_pdf_400_response_oneOf, Post_text_markdown_to_pdf_400_response_oneOf_1, Post_text_markdown_to_pdf_400_response_oneOf_2, Post_text_markdown_to_pdf_400_response_oneOf_3, ___Markdown___, _____HTML>;
+    using VariantType = std::variant<Post_text_markdown_to_html_400_response_oneOf, Post_text_markdown_to_html_400_response_oneOf_1, Post_text_markdown_to_pdf_400_response_oneOf, Post_text_markdown_to_pdf_400_response_oneOf_1, Post_text_markdown_to_pdf_400_response_oneOf_2, Post_text_markdown_to_pdf_400_response_oneOf_3, Post_text_markdown_to_pdf_400_response_oneOf_4>;
 
     const VariantType& getVariant() const;
     void setVariant(VariantType value);

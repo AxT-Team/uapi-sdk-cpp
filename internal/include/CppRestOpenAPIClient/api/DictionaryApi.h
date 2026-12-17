@@ -27,6 +27,8 @@
 #include "CppRestOpenAPIClient/model/Get_dictionary_lookup_200_response.h"
 #include "CppRestOpenAPIClient/model/Get_dictionary_lookup_404_response.h"
 #include "CppRestOpenAPIClient/model/Get_dictionary_lookup_502_response.h"
+#include "CppRestOpenAPIClient/model/Get_dictionary_suggest_200_response.h"
+#include "CppRestOpenAPIClient/model/Get_dictionary_suggest_502_response.h"
 #include "CppRestOpenAPIClient/HttpContent.h"
 #include <cpprest/details/basic_types.h>
 #include <boost/optional.hpp>
@@ -68,9 +70,23 @@ public:
     /// </remarks>
     /// <param name="word">要查询的英文单词，长度不超过 64 个字符。</param>
     /// <param name="lang">目标语种。目前仅支持 en（默认）。 (optional, default to utility::conversions::to_string_t(&quot;&quot;))</param>
+    /// <param name="engine">查询引擎。设为 local 时走高速模式，延迟更低；不传则使用默认查询方式。 (optional, default to utility::conversions::to_string_t(&quot;&quot;))</param>
     pplx::task<std::shared_ptr<Get_dictionary_lookup_200_response>> getDictionaryLookup(
         utility::string_t word,
-        boost::optional<utility::string_t> lang
+        boost::optional<utility::string_t> lang,
+        boost::optional<utility::string_t> engine
+    ) const;
+    /// <summary>
+    /// 词典推荐语
+    /// </summary>
+    /// <remarks>
+    /// 想在查词框里加上“边输入边联想”的丝滑体验？用户刚敲下几个字母，就能立刻看到相关的候选词，这就是这个接口的拿手好戏。  ## 功能概述 传入用户正在输入的前缀 &#x60;q&#x60;（也兼容参数名 &#x60;word&#x60;），接口会快速返回一组匹配的候选单词，并附带简短的中文释义。用户选中某个词后，你可以再拿它去调用[单词查询](/docs/api-reference/get-dictionary-lookup)接口获取完整的词条详情。  ## 返回内容涵盖 - **query**：本次实际参与匹配的查询前缀。 - **count**：返回的候选词数量。 - **suggestions**：推荐列表数组。每项包含 &#x60;word&#x60;（候选词）和可选的 &#x60;meaning&#x60;（简短释义）。  ## 使用须知 **空结果处理** 当输入的前缀没有匹配到任何单词时，接口会正常返回 HTTP 200，并且 &#x60;suggestions&#x60; 会是一个空数组 &#x60;[]&#x60;。在前端对接时，直接将候选列表置空即可，无需将其当做异常错误来处理。
+    /// </remarks>
+    /// <param name="q">要联想的英文前缀，长度不超过 64 个字符（也支持使用参数名 word）。</param>
+    /// <param name="limit">最多返回多少条候选词。默认 10，最大 30。 (optional, default to 0)</param>
+    pplx::task<std::shared_ptr<Get_dictionary_suggest_200_response>> getDictionarySuggest(
+        utility::string_t q,
+        boost::optional<int32_t> limit
     ) const;
 
 protected:

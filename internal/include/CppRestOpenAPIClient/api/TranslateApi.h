@@ -26,6 +26,7 @@
 #include "CppRestOpenAPIClient/model/Post_ai_translate_200_response.h"
 #include "CppRestOpenAPIClient/model/Post_ai_translate_400_response.h"
 #include "CppRestOpenAPIClient/model/Post_ai_translate_401_response.h"
+#include "CppRestOpenAPIClient/model/Post_ai_translate_422_response.h"
 #include "CppRestOpenAPIClient/model/Post_ai_translate_429_response.h"
 #include "CppRestOpenAPIClient/model/Post_ai_translate_500_response.h"
 #include "CppRestOpenAPIClient/model/Post_ai_translate_request.h"

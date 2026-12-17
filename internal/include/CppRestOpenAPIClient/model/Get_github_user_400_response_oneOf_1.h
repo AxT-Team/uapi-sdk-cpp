@@ -12,7 +12,7 @@
 /*
  * Get_github_user_400_response_oneOf_1.h
  *
- * 
+ * 非法的作用域
  */
 
 #ifndef ORG_OPENAPITOOLS_CLIENT_MODEL_Get_github_user_400_response_oneOf_1_H_
@@ -30,6 +30,9 @@ namespace model {
 
 
 
+/// <summary>
+/// 非法的作用域
+/// </summary>
 class  Get_github_user_400_response_oneOf_1
     : public ModelBase
 {

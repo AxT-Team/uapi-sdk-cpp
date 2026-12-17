@@ -59,10 +59,10 @@ void Post_text_markdown_to_pdf_413_response::toMultipart(std::shared_ptr<Multipa
     }, m_variantValue);
 }
 
-template bool Post_text_markdown_to_pdf_413_response::fromJson<Markdown_____>(const web::json::value& json);
-template bool Post_text_markdown_to_pdf_413_response::fromMultiPart<Markdown_____>(std::shared_ptr<MultipartFormData> multipart, const utility::string_t& namePrefix);
 template bool Post_text_markdown_to_pdf_413_response::fromJson<Post_text_markdown_to_pdf_413_response_oneOf>(const web::json::value& json);
 template bool Post_text_markdown_to_pdf_413_response::fromMultiPart<Post_text_markdown_to_pdf_413_response_oneOf>(std::shared_ptr<MultipartFormData> multipart, const utility::string_t& namePrefix);
+template bool Post_text_markdown_to_pdf_413_response::fromJson<Post_text_markdown_to_pdf_413_response_oneOf_1>(const web::json::value& json);
+template bool Post_text_markdown_to_pdf_413_response::fromMultiPart<Post_text_markdown_to_pdf_413_response_oneOf_1>(std::shared_ptr<MultipartFormData> multipart, const utility::string_t& namePrefix);
 
 }
 }

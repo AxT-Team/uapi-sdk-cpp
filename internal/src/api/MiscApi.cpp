@@ -435,7 +435,7 @@ pplx::task<std::shared_ptr<Get_misc_district_200_response>> MiscApi::getMiscDist
         return localVarResult;
     });
 }
-pplx::task<std::shared_ptr<Get_misc_holiday_calendar_200_response>> MiscApi::getMiscHolidayCalendar(boost::optional<utility::string_t> date, boost::optional<utility::string_t> month, boost::optional<utility::string_t> year, boost::optional<utility::string_t> timezone, boost::optional<utility::string_t> holidayType, boost::optional<bool> includeNearby, boost::optional<int32_t> nearbyLimit, boost::optional<bool> excludePast) const
+pplx::task<std::shared_ptr<Get_misc_holiday_calendar_200_response>> MiscApi::getMiscHolidayCalendar(boost::optional<utility::string_t> date, boost::optional<utility::string_t> month, boost::optional<utility::string_t> year, boost::optional<utility::string_t> timezone, boost::optional<utility::string_t> holidayType, boost::optional<utility::string_t> region, boost::optional<bool> includeNearby, boost::optional<int32_t> nearbyLimit, boost::optional<bool> excludePast) const
 {
 
 
@@ -495,6 +495,10 @@ pplx::task<std::shared_ptr<Get_misc_holiday_calendar_200_response>> MiscApi::get
     if (holidayType)
     {
         localVarQueryParams[utility::conversions::to_string_t("holiday_type")] = ApiClient::parameterToString(*holidayType);
+    }
+    if (region)
+    {
+        localVarQueryParams[utility::conversions::to_string_t("region")] = ApiClient::parameterToString(*region);
     }
     if (includeNearby)
     {
@@ -1771,7 +1775,7 @@ pplx::task<std::shared_ptr<Get_misc_tracking_detect_200_response>> MiscApi::getM
         return localVarResult;
     });
 }
-pplx::task<std::shared_ptr<Get_misc_tracking_query_200_response>> MiscApi::getMiscTrackingQuery(utility::string_t trackingNumber, boost::optional<utility::string_t> carrierCode, boost::optional<utility::string_t> phone) const
+pplx::task<std::shared_ptr<Get_misc_tracking_query_200_response>> MiscApi::getMiscTrackingQuery(utility::string_t trackingNumber, boost::optional<utility::string_t> carrierCode, boost::optional<utility::string_t> phone, boost::optional<bool> refresh) const
 {
 
 
@@ -1822,6 +1826,10 @@ pplx::task<std::shared_ptr<Get_misc_tracking_query_200_response>> MiscApi::getMi
     if (phone)
     {
         localVarQueryParams[utility::conversions::to_string_t("phone")] = ApiClient::parameterToString(*phone);
+    }
+    if (refresh)
+    {
+        localVarQueryParams[utility::conversions::to_string_t("refresh")] = ApiClient::parameterToString(*refresh);
     }
 
     std::shared_ptr<IHttpBody> localVarHttpBody;

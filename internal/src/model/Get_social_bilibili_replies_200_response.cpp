@@ -113,7 +113,7 @@ bool Get_social_bilibili_replies_200_response::fromJson(const web::json::value& 
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t(_XPLATSTR("config")));
         if(!fieldValue.is_null())
         {
-            std::shared_ptr<Object> refVal_setConfig;
+            std::shared_ptr<AnyType> refVal_setConfig;
             ok &= ModelBase::fromJson(fieldValue, refVal_setConfig);
             setConfig(refVal_setConfig);
             
@@ -124,7 +124,7 @@ bool Get_social_bilibili_replies_200_response::fromJson(const web::json::value& 
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t(_XPLATSTR("control")));
         if(!fieldValue.is_null())
         {
-            std::shared_ptr<Object> refVal_setControl;
+            std::shared_ptr<AnyType> refVal_setControl;
             ok &= ModelBase::fromJson(fieldValue, refVal_setControl);
             setControl(refVal_setControl);
             
@@ -135,7 +135,7 @@ bool Get_social_bilibili_replies_200_response::fromJson(const web::json::value& 
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t(_XPLATSTR("cursor")));
         if(!fieldValue.is_null())
         {
-            std::shared_ptr<Object> refVal_setCursor;
+            std::shared_ptr<AnyType> refVal_setCursor;
             ok &= ModelBase::fromJson(fieldValue, refVal_setCursor);
             setCursor(refVal_setCursor);
             
@@ -146,7 +146,7 @@ bool Get_social_bilibili_replies_200_response::fromJson(const web::json::value& 
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t(_XPLATSTR("folder")));
         if(!fieldValue.is_null())
         {
-            std::shared_ptr<Object> refVal_setFolder;
+            std::shared_ptr<AnyType> refVal_setFolder;
             ok &= ModelBase::fromJson(fieldValue, refVal_setFolder);
             setFolder(refVal_setFolder);
             
@@ -168,7 +168,7 @@ bool Get_social_bilibili_replies_200_response::fromJson(const web::json::value& 
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t(_XPLATSTR("notice")));
         if(!fieldValue.is_null())
         {
-            std::shared_ptr<Object> refVal_setNotice;
+            std::shared_ptr<AnyType> refVal_setNotice;
             ok &= ModelBase::fromJson(fieldValue, refVal_setNotice);
             setNotice(refVal_setNotice);
             
@@ -201,7 +201,7 @@ bool Get_social_bilibili_replies_200_response::fromJson(const web::json::value& 
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t(_XPLATSTR("top")));
         if(!fieldValue.is_null())
         {
-            std::shared_ptr<Object> refVal_setTop;
+            std::shared_ptr<AnyType> refVal_setTop;
             ok &= ModelBase::fromJson(fieldValue, refVal_setTop);
             setTop(refVal_setTop);
             
@@ -212,7 +212,7 @@ bool Get_social_bilibili_replies_200_response::fromJson(const web::json::value& 
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t(_XPLATSTR("upper")));
         if(!fieldValue.is_null())
         {
-            std::shared_ptr<Object> refVal_setUpper;
+            std::shared_ptr<AnyType> refVal_setUpper;
             ok &= ModelBase::fromJson(fieldValue, refVal_setUpper);
             setUpper(refVal_setUpper);
             
@@ -296,25 +296,25 @@ bool Get_social_bilibili_replies_200_response::fromMultiPart(std::shared_ptr<Mul
 
     if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("config"))))
     {
-        std::shared_ptr<Object> refVal_setConfig;
+        std::shared_ptr<AnyType> refVal_setConfig;
         ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("config"))), refVal_setConfig );
         setConfig(refVal_setConfig);
     }
     if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("control"))))
     {
-        std::shared_ptr<Object> refVal_setControl;
+        std::shared_ptr<AnyType> refVal_setControl;
         ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("control"))), refVal_setControl );
         setControl(refVal_setControl);
     }
     if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("cursor"))))
     {
-        std::shared_ptr<Object> refVal_setCursor;
+        std::shared_ptr<AnyType> refVal_setCursor;
         ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("cursor"))), refVal_setCursor );
         setCursor(refVal_setCursor);
     }
     if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("folder"))))
     {
-        std::shared_ptr<Object> refVal_setFolder;
+        std::shared_ptr<AnyType> refVal_setFolder;
         ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("folder"))), refVal_setFolder );
         setFolder(refVal_setFolder);
     }
@@ -326,7 +326,7 @@ bool Get_social_bilibili_replies_200_response::fromMultiPart(std::shared_ptr<Mul
     }
     if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("notice"))))
     {
-        std::shared_ptr<Object> refVal_setNotice;
+        std::shared_ptr<AnyType> refVal_setNotice;
         ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("notice"))), refVal_setNotice );
         setNotice(refVal_setNotice);
     }
@@ -344,13 +344,13 @@ bool Get_social_bilibili_replies_200_response::fromMultiPart(std::shared_ptr<Mul
     }
     if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("top"))))
     {
-        std::shared_ptr<Object> refVal_setTop;
+        std::shared_ptr<AnyType> refVal_setTop;
         ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("top"))), refVal_setTop );
         setTop(refVal_setTop);
     }
     if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("upper"))))
     {
-        std::shared_ptr<Object> refVal_setUpper;
+        std::shared_ptr<AnyType> refVal_setUpper;
         ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("upper"))), refVal_setUpper );
         setUpper(refVal_setUpper);
     }
@@ -364,13 +364,13 @@ bool Get_social_bilibili_replies_200_response::fromMultiPart(std::shared_ptr<Mul
 }
 
 
-std::shared_ptr<Object> Get_social_bilibili_replies_200_response::getConfig() const
+std::shared_ptr<AnyType> Get_social_bilibili_replies_200_response::getConfig() const
 {
     return m_Config;
 }
 
 
-void Get_social_bilibili_replies_200_response::setConfig(const std::shared_ptr<Object>& value)
+void Get_social_bilibili_replies_200_response::setConfig(const std::shared_ptr<AnyType>& value)
 {
     m_Config = value;
     m_ConfigIsSet = true;
@@ -385,13 +385,13 @@ void Get_social_bilibili_replies_200_response::unsetConfig()
 {
     m_ConfigIsSet = false;
 }
-std::shared_ptr<Object> Get_social_bilibili_replies_200_response::getControl() const
+std::shared_ptr<AnyType> Get_social_bilibili_replies_200_response::getControl() const
 {
     return m_Control;
 }
 
 
-void Get_social_bilibili_replies_200_response::setControl(const std::shared_ptr<Object>& value)
+void Get_social_bilibili_replies_200_response::setControl(const std::shared_ptr<AnyType>& value)
 {
     m_Control = value;
     m_ControlIsSet = true;
@@ -406,13 +406,13 @@ void Get_social_bilibili_replies_200_response::unsetControl()
 {
     m_ControlIsSet = false;
 }
-std::shared_ptr<Object> Get_social_bilibili_replies_200_response::getCursor() const
+std::shared_ptr<AnyType> Get_social_bilibili_replies_200_response::getCursor() const
 {
     return m_Cursor;
 }
 
 
-void Get_social_bilibili_replies_200_response::setCursor(const std::shared_ptr<Object>& value)
+void Get_social_bilibili_replies_200_response::setCursor(const std::shared_ptr<AnyType>& value)
 {
     m_Cursor = value;
     m_CursorIsSet = true;
@@ -427,13 +427,13 @@ void Get_social_bilibili_replies_200_response::unsetCursor()
 {
     m_CursorIsSet = false;
 }
-std::shared_ptr<Object> Get_social_bilibili_replies_200_response::getFolder() const
+std::shared_ptr<AnyType> Get_social_bilibili_replies_200_response::getFolder() const
 {
     return m_Folder;
 }
 
 
-void Get_social_bilibili_replies_200_response::setFolder(const std::shared_ptr<Object>& value)
+void Get_social_bilibili_replies_200_response::setFolder(const std::shared_ptr<AnyType>& value)
 {
     m_Folder = value;
     m_FolderIsSet = true;
@@ -469,13 +469,13 @@ void Get_social_bilibili_replies_200_response::unsetHots()
 {
     m_HotsIsSet = false;
 }
-std::shared_ptr<Object> Get_social_bilibili_replies_200_response::getNotice() const
+std::shared_ptr<AnyType> Get_social_bilibili_replies_200_response::getNotice() const
 {
     return m_Notice;
 }
 
 
-void Get_social_bilibili_replies_200_response::setNotice(const std::shared_ptr<Object>& value)
+void Get_social_bilibili_replies_200_response::setNotice(const std::shared_ptr<AnyType>& value)
 {
     m_Notice = value;
     m_NoticeIsSet = true;
@@ -532,13 +532,13 @@ void Get_social_bilibili_replies_200_response::unsetReplies()
 {
     m_RepliesIsSet = false;
 }
-std::shared_ptr<Object> Get_social_bilibili_replies_200_response::getTop() const
+std::shared_ptr<AnyType> Get_social_bilibili_replies_200_response::getTop() const
 {
     return m_Top;
 }
 
 
-void Get_social_bilibili_replies_200_response::setTop(const std::shared_ptr<Object>& value)
+void Get_social_bilibili_replies_200_response::setTop(const std::shared_ptr<AnyType>& value)
 {
     m_Top = value;
     m_TopIsSet = true;
@@ -553,13 +553,13 @@ void Get_social_bilibili_replies_200_response::unsetTop()
 {
     m_TopIsSet = false;
 }
-std::shared_ptr<Object> Get_social_bilibili_replies_200_response::getUpper() const
+std::shared_ptr<AnyType> Get_social_bilibili_replies_200_response::getUpper() const
 {
     return m_Upper;
 }
 
 
-void Get_social_bilibili_replies_200_response::setUpper(const std::shared_ptr<Object>& value)
+void Get_social_bilibili_replies_200_response::setUpper(const std::shared_ptr<AnyType>& value)
 {
     m_Upper = value;
     m_UpperIsSet = true;

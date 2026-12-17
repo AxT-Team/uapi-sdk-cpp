@@ -12,7 +12,7 @@
 /*
  * Get_github_user_400_response_oneOf.h
  *
- * 
+ * 参数组合冲突
  */
 
 #ifndef ORG_OPENAPITOOLS_CLIENT_MODEL_Get_github_user_400_response_oneOf_H_
@@ -30,6 +30,9 @@ namespace model {
 
 
 
+/// <summary>
+/// 参数组合冲突
+/// </summary>
 class  Get_github_user_400_response_oneOf
     : public ModelBase
 {

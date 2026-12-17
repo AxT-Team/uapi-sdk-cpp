@@ -12,7 +12,7 @@
 /*
  * Post_text_markdown_to_pdf_503_response_oneOf.h
  *
- * 
+ * 服务未就绪
  */
 
 #ifndef ORG_OPENAPITOOLS_CLIENT_MODEL_Post_text_markdown_to_pdf_503_response_oneOf_H_
@@ -30,6 +30,9 @@ namespace model {
 
 
 
+/// <summary>
+/// 服务未就绪
+/// </summary>
 class  Post_text_markdown_to_pdf_503_response_oneOf
     : public ModelBase
 {

@@ -21,6 +21,8 @@ namespace model {
 Get_misc_weather_200_response_minutely_precip::Get_misc_weather_200_response_minutely_precip()
 {
     m_DataIsSet = false;
+    m_Granularity_minutes = 0.0;
+    m_Granularity_minutesIsSet = false;
     m_Summary = utility::conversions::to_string_t("");
     m_SummaryIsSet = false;
     m_Update_time = utility::conversions::to_string_t("");
@@ -43,6 +45,11 @@ web::json::value Get_misc_weather_200_response_minutely_precip::toJson() const
     {   
         
         val[utility::conversions::to_string_t(_XPLATSTR("data"))] = ModelBase::toJson(m_Data);
+    }
+    if(m_Granularity_minutesIsSet)
+    {   
+        
+        val[utility::conversions::to_string_t(_XPLATSTR("granularity_minutes"))] = ModelBase::toJson(m_Granularity_minutes);
     }
     if(m_SummaryIsSet)
     {   
@@ -69,6 +76,17 @@ bool Get_misc_weather_200_response_minutely_precip::fromJson(const web::json::va
             std::vector<std::shared_ptr<Get_misc_weather_200_response_minutely_precip_data_inner>> refVal_setData;
             ok &= ModelBase::fromJson(fieldValue, refVal_setData);
             setData(refVal_setData);
+            
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t(_XPLATSTR("granularity_minutes"))))
+    {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t(_XPLATSTR("granularity_minutes")));
+        if(!fieldValue.is_null())
+        {
+            double refVal_setGranularityMinutes;
+            ok &= ModelBase::fromJson(fieldValue, refVal_setGranularityMinutes);
+            setGranularityMinutes(refVal_setGranularityMinutes);
             
         }
     }
@@ -108,6 +126,10 @@ void Get_misc_weather_200_response_minutely_precip::toMultipart(std::shared_ptr<
     {
         multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("data")), m_Data));
     }
+    if(m_Granularity_minutesIsSet)
+    {
+        multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("granularity_minutes")), m_Granularity_minutes));
+    }
     if(m_SummaryIsSet)
     {
         multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("summary")), m_Summary));
@@ -132,6 +154,12 @@ bool Get_misc_weather_200_response_minutely_precip::fromMultiPart(std::shared_pt
         std::vector<std::shared_ptr<Get_misc_weather_200_response_minutely_precip_data_inner>> refVal_setData;
         ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("data"))), refVal_setData );
         setData(refVal_setData);
+    }
+    if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("granularity_minutes"))))
+    {
+        double refVal_setGranularityMinutes;
+        ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("granularity_minutes"))), refVal_setGranularityMinutes );
+        setGranularityMinutes(refVal_setGranularityMinutes);
     }
     if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("summary"))))
     {
@@ -169,6 +197,26 @@ bool Get_misc_weather_200_response_minutely_precip::dataIsSet() const
 void Get_misc_weather_200_response_minutely_precip::unsetData()
 {
     m_DataIsSet = false;
+}
+double Get_misc_weather_200_response_minutely_precip::getGranularityMinutes() const
+{
+    return m_Granularity_minutes;
+}
+
+void Get_misc_weather_200_response_minutely_precip::setGranularityMinutes(double value)
+{
+    m_Granularity_minutes = value;
+    m_Granularity_minutesIsSet = true;
+}
+
+bool Get_misc_weather_200_response_minutely_precip::granularityMinutesIsSet() const
+{
+    return m_Granularity_minutesIsSet;
+}
+
+void Get_misc_weather_200_response_minutely_precip::unsetGranularity_minutes()
+{
+    m_Granularity_minutesIsSet = false;
 }
 utility::string_t Get_misc_weather_200_response_minutely_precip::getSummary() const
 {

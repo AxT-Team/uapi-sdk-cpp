@@ -12,7 +12,7 @@
 /*
  * Get_misc_hotboard_200_response_oneOf.h
  *
- * 
+ * 默认模式 / 时光机模式
  */
 
 #ifndef ORG_OPENAPITOOLS_CLIENT_MODEL_Get_misc_hotboard_200_response_oneOf_H_
@@ -33,6 +33,9 @@ namespace model {
 class Get_misc_hotboard_200_response_oneOf_list_inner;
 
 
+/// <summary>
+/// 默认模式 / 时光机模式
+/// </summary>
 class  Get_misc_hotboard_200_response_oneOf
     : public ModelBase
 {
@@ -78,7 +81,7 @@ public:
     void setType(const utility::string_t& value);
 
     /// <summary>
-    /// 热榜更新时间。时光机模式下对应返回快照的更新时间。
+    /// 热榜更新时间，UTC 时间（ISO 8601 格式，以 Z 结尾）。时光机模式下对应返回快照的更新时间。
     /// </summary>
     utility::string_t getUpdateTime() const;
     bool updateTimeIsSet() const;

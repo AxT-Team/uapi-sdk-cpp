@@ -12,7 +12,7 @@
 /*
  * Post_image_ocr_400_response_oneOf.h
  *
- * 
+ * 缺少图片来源
  */
 
 #ifndef ORG_OPENAPITOOLS_CLIENT_MODEL_Post_image_ocr_400_response_oneOf_H_
@@ -30,6 +30,9 @@ namespace model {
 
 
 
+/// <summary>
+/// 缺少图片来源
+/// </summary>
 class  Post_image_ocr_400_response_oneOf
     : public ModelBase
 {

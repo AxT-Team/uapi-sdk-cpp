@@ -142,7 +142,15 @@ public:
     void setGroupName(const utility::string_t& value);
 
     /// <summary>
-    /// 加群链接（QR码URL）
+    /// 加群二维码图片 URL（内容同 &#x60;join_url&#x60;）
+    /// </summary>
+    utility::string_t getJoinQrcode() const;
+    bool joinQrcodeIsSet() const;
+    void unsetJoin_qrcode();
+    void setJoinQrcode(const utility::string_t& value);
+
+    /// <summary>
+    /// 加群链接
     /// </summary>
     utility::string_t getJoinUrl() const;
     bool joinUrlIsSet() const;
@@ -231,6 +239,9 @@ protected:
 
     utility::string_t m_Group_name;
     bool m_Group_nameIsSet;
+
+    utility::string_t m_Join_qrcode;
+    bool m_Join_qrcodeIsSet;
 
     utility::string_t m_Join_url;
     bool m_Join_urlIsSet;

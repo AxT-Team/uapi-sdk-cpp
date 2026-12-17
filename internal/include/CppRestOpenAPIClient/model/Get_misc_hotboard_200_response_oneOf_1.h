@@ -12,7 +12,7 @@
 /*
  * Get_misc_hotboard_200_response_oneOf_1.h
  *
- * 
+ * 搜索模式
  */
 
 #ifndef ORG_OPENAPITOOLS_CLIENT_MODEL_Get_misc_hotboard_200_response_oneOf_1_H_
@@ -33,6 +33,9 @@ namespace model {
 class Get_misc_hotboard_200_response_oneOf_1_results_inner;
 
 
+/// <summary>
+/// 搜索模式
+/// </summary>
 class  Get_misc_hotboard_200_response_oneOf_1
     : public ModelBase
 {

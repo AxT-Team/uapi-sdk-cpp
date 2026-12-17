@@ -22,8 +22,8 @@
 
 #include "CppRestOpenAPIClient/ModelBase.h"
 
+#include "CppRestOpenAPIClient/model/Post_image_ocr_400_response_oneOf_2.h"
 #include "CppRestOpenAPIClient/model/Post_image_ocr_400_response_oneOf_1.h"
-#include "CppRestOpenAPIClient/model/Base64_____.h"
 #include <cpprest/details/basic_types.h>
 #include "CppRestOpenAPIClient/model/Post_image_ocr_400_response_oneOf.h"
 
@@ -75,7 +75,7 @@ public:
     /////////////////////////////////////////////
     /// Post_image_ocr_400_response members
 
-    using VariantType = std::variant<Base64_____, Post_image_ocr_400_response_oneOf, Post_image_ocr_400_response_oneOf_1>;
+    using VariantType = std::variant<Post_image_ocr_400_response_oneOf, Post_image_ocr_400_response_oneOf_1, Post_image_ocr_400_response_oneOf_2>;
 
     const VariantType& getVariant() const;
     void setVariant(VariantType value);

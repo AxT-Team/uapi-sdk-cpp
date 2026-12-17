@@ -23,8 +23,8 @@
 #include "CppRestOpenAPIClient/ModelBase.h"
 
 #include "CppRestOpenAPIClient/model/Post_text_markdown_to_html_400_response_oneOf.h"
-#include "CppRestOpenAPIClient/model/___Markdown___.h"
 #include <cpprest/details/basic_types.h>
+#include "CppRestOpenAPIClient/model/Post_text_markdown_to_html_400_response_oneOf_2.h"
 #include "CppRestOpenAPIClient/model/Post_text_markdown_to_html_400_response_oneOf_1.h"
 
 namespace org {
@@ -75,7 +75,7 @@ public:
     /////////////////////////////////////////////
     /// Post_text_markdown_to_html_400_response members
 
-    using VariantType = std::variant<Post_text_markdown_to_html_400_response_oneOf, Post_text_markdown_to_html_400_response_oneOf_1, ___Markdown___>;
+    using VariantType = std::variant<Post_text_markdown_to_html_400_response_oneOf, Post_text_markdown_to_html_400_response_oneOf_1, Post_text_markdown_to_html_400_response_oneOf_2>;
 
     const VariantType& getVariant() const;
     void setVariant(VariantType value);

@@ -61,6 +61,8 @@ void Post_text_markdown_to_pdf_400_response::toMultipart(std::shared_ptr<Multipa
 
 template bool Post_text_markdown_to_pdf_400_response::fromJson<Post_text_markdown_to_html_400_response_oneOf>(const web::json::value& json);
 template bool Post_text_markdown_to_pdf_400_response::fromMultiPart<Post_text_markdown_to_html_400_response_oneOf>(std::shared_ptr<MultipartFormData> multipart, const utility::string_t& namePrefix);
+template bool Post_text_markdown_to_pdf_400_response::fromJson<Post_text_markdown_to_html_400_response_oneOf_1>(const web::json::value& json);
+template bool Post_text_markdown_to_pdf_400_response::fromMultiPart<Post_text_markdown_to_html_400_response_oneOf_1>(std::shared_ptr<MultipartFormData> multipart, const utility::string_t& namePrefix);
 template bool Post_text_markdown_to_pdf_400_response::fromJson<Post_text_markdown_to_pdf_400_response_oneOf>(const web::json::value& json);
 template bool Post_text_markdown_to_pdf_400_response::fromMultiPart<Post_text_markdown_to_pdf_400_response_oneOf>(std::shared_ptr<MultipartFormData> multipart, const utility::string_t& namePrefix);
 template bool Post_text_markdown_to_pdf_400_response::fromJson<Post_text_markdown_to_pdf_400_response_oneOf_1>(const web::json::value& json);
@@ -69,10 +71,8 @@ template bool Post_text_markdown_to_pdf_400_response::fromJson<Post_text_markdow
 template bool Post_text_markdown_to_pdf_400_response::fromMultiPart<Post_text_markdown_to_pdf_400_response_oneOf_2>(std::shared_ptr<MultipartFormData> multipart, const utility::string_t& namePrefix);
 template bool Post_text_markdown_to_pdf_400_response::fromJson<Post_text_markdown_to_pdf_400_response_oneOf_3>(const web::json::value& json);
 template bool Post_text_markdown_to_pdf_400_response::fromMultiPart<Post_text_markdown_to_pdf_400_response_oneOf_3>(std::shared_ptr<MultipartFormData> multipart, const utility::string_t& namePrefix);
-template bool Post_text_markdown_to_pdf_400_response::fromJson<___Markdown___>(const web::json::value& json);
-template bool Post_text_markdown_to_pdf_400_response::fromMultiPart<___Markdown___>(std::shared_ptr<MultipartFormData> multipart, const utility::string_t& namePrefix);
-template bool Post_text_markdown_to_pdf_400_response::fromJson<_____HTML>(const web::json::value& json);
-template bool Post_text_markdown_to_pdf_400_response::fromMultiPart<_____HTML>(std::shared_ptr<MultipartFormData> multipart, const utility::string_t& namePrefix);
+template bool Post_text_markdown_to_pdf_400_response::fromJson<Post_text_markdown_to_pdf_400_response_oneOf_4>(const web::json::value& json);
+template bool Post_text_markdown_to_pdf_400_response::fromMultiPart<Post_text_markdown_to_pdf_400_response_oneOf_4>(std::shared_ptr<MultipartFormData> multipart, const utility::string_t& namePrefix);
 
 }
 }

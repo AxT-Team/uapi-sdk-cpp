@@ -22,6 +22,8 @@
 
 #include "CppRestOpenAPIClient/ApiClient.h"
 
+#include "CppRestOpenAPIClient/model/Get_status_info_200_response.h"
+#include "CppRestOpenAPIClient/model/Get_status_overview_200_response.h"
 #include "CppRestOpenAPIClient/model/Get_status_ratelimit_200_response.h"
 #include "CppRestOpenAPIClient/model/Get_status_ratelimit_401_response.h"
 #include "CppRestOpenAPIClient/model/Get_status_usage_200_response.h"
@@ -47,10 +49,28 @@ public:
     virtual ~StatusApi();
 
     /// <summary>
+    /// 获取应用版本信息
+    /// </summary>
+    /// <remarks>
+    /// 获取 UAPI 后端服务的版本号、Go 版本及运行平台等公开基本信息。
+    /// </remarks>
+    pplx::task<std::shared_ptr<Get_status_info_200_response>> getStatusInfo(
+    ) const;
+    /// <summary>
+    /// 获取公开状态概览
+    /// </summary>
+    /// <remarks>
+    /// 获取系统整体健康状态、服务状态、接口分类与可用性历史。
+    /// </remarks>
+    /// <param name="days">历史天数（1-90，默认 90）。 (optional, default to 0)</param>
+    pplx::task<std::shared_ptr<Get_status_overview_200_response>> getStatusOverview(
+        boost::optional<int32_t> days
+    ) const;
+    /// <summary>
     /// 限流状态
     /// </summary>
     /// <remarks>
-    /// 想了解当前服务的运行状态吗？这个接口可以返回关键监控指标。  ## 功能概述 此接口用于查看当前服务状态，包括并发请求数、当前限制值、系统负载等信息，适合管理员排查运行情况。  &gt; [!IMPORTANT] &gt; 此接口为管理接口，需要提供有效的管理员级别API密钥才能访问。  ### 认证方式 请在请求头中添加 &#x60;Authorization: Bearer &lt;你的API密钥&gt;&#x60;。
+    /// 想了解当前服务的运行状态吗？这个接口可以返回关键监控指标。  ## 功能概述 此接口用于查看当前服务状态，包括并发请求数、当前限制值、系统负载等信息，适合管理员排查运行情况。  &gt; [!IMPORTANT] &gt; 此接口为管理接口，需要提供有效的管理员级别API密钥才能访问。  ### 认证方式 请在请求头中添加 &#x60;Authorization: Bearer &lt;你的API密钥&gt;&#x60;。  &gt; 注意：该接口在 &#x60;uapipro&#x60; 中属于 &#x60;ManagementStatus&#x60; 权限，仅限管理密钥（&#x60;Authorization: Bearer &lt;management_key&gt;&#x60;）调用，普通用户 API Key 无法访问。
     /// </remarks>
     /// <param name="authorization">Bearer类型的API密钥认证头。例如：&#x60;Bearer sk-xxx&#x60;</param>
     pplx::task<std::shared_ptr<Get_status_ratelimit_200_response>> getStatusRatelimit(

@@ -24,9 +24,15 @@
 
 #include "CppRestOpenAPIClient/model/Get_saying_200_response.h"
 #include "CppRestOpenAPIClient/model/Get_saying_500_response.h"
+#include "CppRestOpenAPIClient/model/Get_saying_daily_200_response.h"
+#include "CppRestOpenAPIClient/model/Get_saying_list_200_response.h"
+#include "CppRestOpenAPIClient/model/Get_saying_moment_200_response.h"
 #include "CppRestOpenAPIClient/model/Get_saying_random_200_response.h"
 #include "CppRestOpenAPIClient/model/Get_saying_random_400_response.h"
 #include "CppRestOpenAPIClient/model/Get_saying_random_404_response.h"
+#include "CppRestOpenAPIClient/model/Get_saying_recommend_200_response.h"
+#include "CppRestOpenAPIClient/model/Post_saying_match_200_response.h"
+#include "CppRestOpenAPIClient/model/Post_saying_match_request.h"
 #include <cpprest/details/basic_types.h>
 #include <boost/optional.hpp>
 
@@ -56,6 +62,44 @@ public:
     pplx::task<std::shared_ptr<Get_saying_200_response>> getSaying(
     ) const;
     /// <summary>
+    /// 每日一言
+    /// </summary>
+    /// <remarks>
+    /// 返回与当前日期及调用凭证绑定的确定性每日语料。
+    /// </remarks>
+    /// <param name="source">语料库来源过滤，支持逗号分隔多个值。 (optional, default to utility::conversions::to_string_t(&quot;&quot;))</param>
+    /// <param name="category">语料分类过滤，支持逗号分隔多个值。 (optional, default to utility::conversions::to_string_t(&quot;&quot;))</param>
+    /// <param name="tag">语料标签过滤，支持逗号分隔多个值。 (optional, default to utility::conversions::to_string_t(&quot;&quot;))</param>
+    pplx::task<std::shared_ptr<Get_saying_daily_200_response>> getSayingDaily(
+        boost::optional<utility::string_t> source,
+        boost::optional<utility::string_t> category,
+        boost::optional<utility::string_t> tag
+    ) const;
+    /// <summary>
+    /// 一言语料库目录
+    /// </summary>
+    /// <remarks>
+    /// 返回可用的语料库、分类与标签目录。
+    /// </remarks>
+    /// <param name="source">按语料库来源过滤，支持逗号分隔多个值。 (optional, default to utility::conversions::to_string_t(&quot;&quot;))</param>
+    pplx::task<std::shared_ptr<Get_saying_list_200_response>> getSayingList(
+        boost::optional<utility::string_t> source
+    ) const;
+    /// <summary>
+    /// 按当前时段推荐一言
+    /// </summary>
+    /// <remarks>
+    /// 根据当前时间段自动推荐贴合心境的语料。
+    /// </remarks>
+    /// <param name="source">语料库来源过滤，支持逗号分隔多个值。 (optional, default to utility::conversions::to_string_t(&quot;&quot;))</param>
+    /// <param name="category">语料分类过滤，支持逗号分隔多个值。 (optional, default to utility::conversions::to_string_t(&quot;&quot;))</param>
+    /// <param name="tag">语料标签过滤，支持逗号分隔多个值。 (optional, default to utility::conversions::to_string_t(&quot;&quot;))</param>
+    pplx::task<std::shared_ptr<Get_saying_moment_200_response>> getSayingMoment(
+        boost::optional<utility::string_t> source,
+        boost::optional<utility::string_t> category,
+        boost::optional<utility::string_t> tag
+    ) const;
+    /// <summary>
     /// 一言（随机/每日/场景/此刻）
     /// </summary>
     /// <remarks>
@@ -72,6 +116,32 @@ public:
         boost::optional<utility::string_t> source,
         boost::optional<utility::string_t> category,
         boost::optional<utility::string_t> tag
+    ) const;
+    /// <summary>
+    /// 按场景推荐一言
+    /// </summary>
+    /// <remarks>
+    /// 根据传入的场景参数（scene）推荐匹配的语料。
+    /// </remarks>
+    /// <param name="scene">推荐场景标识。 (optional, default to utility::conversions::to_string_t(&quot;&quot;))</param>
+    /// <param name="source">语料库来源过滤，支持逗号分隔多个值。 (optional, default to utility::conversions::to_string_t(&quot;&quot;))</param>
+    /// <param name="category">语料分类过滤，支持逗号分隔多个值。 (optional, default to utility::conversions::to_string_t(&quot;&quot;))</param>
+    /// <param name="tag">语料标签过滤，支持逗号分隔多个值。 (optional, default to utility::conversions::to_string_t(&quot;&quot;))</param>
+    pplx::task<std::shared_ptr<Get_saying_recommend_200_response>> getSayingRecommend(
+        boost::optional<utility::string_t> scene,
+        boost::optional<utility::string_t> source,
+        boost::optional<utility::string_t> category,
+        boost::optional<utility::string_t> tag
+    ) const;
+    /// <summary>
+    /// 按文本关键词匹配一言
+    /// </summary>
+    /// <remarks>
+    /// 按输入文本对语料库进行关键词匹配评分并返回最相关的语料列表。
+    /// </remarks>
+    /// <param name="postSayingMatchRequest"></param>
+    pplx::task<std::shared_ptr<Post_saying_match_200_response>> postSayingMatch(
+        std::shared_ptr<Post_saying_match_request> postSayingMatchRequest
     ) const;
 
 protected:

@@ -12,7 +12,7 @@
 /*
  * Post_text_markdown_to_pdf_413_response_oneOf.h
  *
- * 
+ * Markdown 文本过大
  */
 
 #ifndef ORG_OPENAPITOOLS_CLIENT_MODEL_Post_text_markdown_to_pdf_413_response_oneOf_H_
@@ -30,6 +30,9 @@ namespace model {
 
 
 
+/// <summary>
+/// Markdown 文本过大
+/// </summary>
 class  Post_text_markdown_to_pdf_413_response_oneOf
     : public ModelBase
 {

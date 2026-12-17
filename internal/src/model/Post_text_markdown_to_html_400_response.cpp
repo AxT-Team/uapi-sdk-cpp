@@ -63,8 +63,8 @@ template bool Post_text_markdown_to_html_400_response::fromJson<Post_text_markdo
 template bool Post_text_markdown_to_html_400_response::fromMultiPart<Post_text_markdown_to_html_400_response_oneOf>(std::shared_ptr<MultipartFormData> multipart, const utility::string_t& namePrefix);
 template bool Post_text_markdown_to_html_400_response::fromJson<Post_text_markdown_to_html_400_response_oneOf_1>(const web::json::value& json);
 template bool Post_text_markdown_to_html_400_response::fromMultiPart<Post_text_markdown_to_html_400_response_oneOf_1>(std::shared_ptr<MultipartFormData> multipart, const utility::string_t& namePrefix);
-template bool Post_text_markdown_to_html_400_response::fromJson<___Markdown___>(const web::json::value& json);
-template bool Post_text_markdown_to_html_400_response::fromMultiPart<___Markdown___>(std::shared_ptr<MultipartFormData> multipart, const utility::string_t& namePrefix);
+template bool Post_text_markdown_to_html_400_response::fromJson<Post_text_markdown_to_html_400_response_oneOf_2>(const web::json::value& json);
+template bool Post_text_markdown_to_html_400_response::fromMultiPart<Post_text_markdown_to_html_400_response_oneOf_2>(std::shared_ptr<MultipartFormData> multipart, const utility::string_t& namePrefix);
 
 }
 }

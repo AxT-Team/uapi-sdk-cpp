@@ -22,9 +22,9 @@
 
 #include "CppRestOpenAPIClient/ModelBase.h"
 
+#include "CppRestOpenAPIClient/model/Post_text_markdown_to_pdf_413_response_oneOf_1.h"
 #include "CppRestOpenAPIClient/model/Post_text_markdown_to_pdf_413_response_oneOf.h"
 #include <cpprest/details/basic_types.h>
-#include "CppRestOpenAPIClient/model/Markdown_____.h"
 
 namespace org {
 namespace openapitools {
@@ -74,7 +74,7 @@ public:
     /////////////////////////////////////////////
     /// Post_text_markdown_to_pdf_413_response members
 
-    using VariantType = std::variant<Markdown_____, Post_text_markdown_to_pdf_413_response_oneOf>;
+    using VariantType = std::variant<Post_text_markdown_to_pdf_413_response_oneOf, Post_text_markdown_to_pdf_413_response_oneOf_1>;
 
     const VariantType& getVariant() const;
     void setVariant(VariantType value);

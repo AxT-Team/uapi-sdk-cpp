@@ -12,7 +12,7 @@
 /*
  * Post_text_markdown_to_html_400_response_oneOf_1.h
  *
- * 
+ * 缺少 Markdown 文本
  */
 
 #ifndef ORG_OPENAPITOOLS_CLIENT_MODEL_Post_text_markdown_to_html_400_response_oneOf_1_H_
@@ -30,6 +30,9 @@ namespace model {
 
 
 
+/// <summary>
+/// 缺少 Markdown 文本
+/// </summary>
 class  Post_text_markdown_to_html_400_response_oneOf_1
     : public ModelBase
 {

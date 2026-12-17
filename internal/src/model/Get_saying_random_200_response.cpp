@@ -59,10 +59,10 @@ void Get_saying_random_200_response::toMultipart(std::shared_ptr<MultipartFormDa
     }, m_variantValue);
 }
 
-template bool Get_saying_random_200_response::fromJson<________________daily___recommend___moment_>(const web::json::value& json);
-template bool Get_saying_random_200_response::fromMultiPart<________________daily___recommend___moment_>(std::shared_ptr<MultipartFormData> multipart, const utility::string_t& namePrefix);
-template bool Get_saying_random_200_response::fromJson<______random_>(const web::json::value& json);
-template bool Get_saying_random_200_response::fromMultiPart<______random_>(std::shared_ptr<MultipartFormData> multipart, const utility::string_t& namePrefix);
+template bool Get_saying_random_200_response::fromJson<Get_saying_random_200_response_oneOf>(const web::json::value& json);
+template bool Get_saying_random_200_response::fromMultiPart<Get_saying_random_200_response_oneOf>(std::shared_ptr<MultipartFormData> multipart, const utility::string_t& namePrefix);
+template bool Get_saying_random_200_response::fromJson<Get_saying_random_200_response_oneOf_1>(const web::json::value& json);
+template bool Get_saying_random_200_response::fromMultiPart<Get_saying_random_200_response_oneOf_1>(std::shared_ptr<MultipartFormData> multipart, const utility::string_t& namePrefix);
 
 }
 }

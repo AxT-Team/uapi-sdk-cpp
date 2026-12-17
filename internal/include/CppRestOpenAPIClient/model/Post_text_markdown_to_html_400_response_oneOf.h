@@ -12,7 +12,7 @@
 /*
  * Post_text_markdown_to_html_400_response_oneOf.h
  *
- * 
+ * 请求体格式错误
  */
 
 #ifndef ORG_OPENAPITOOLS_CLIENT_MODEL_Post_text_markdown_to_html_400_response_oneOf_H_
@@ -30,6 +30,9 @@ namespace model {
 
 
 
+/// <summary>
+/// 请求体格式错误
+/// </summary>
 class  Post_text_markdown_to_html_400_response_oneOf
     : public ModelBase
 {

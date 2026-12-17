@@ -20,6 +20,8 @@ namespace model {
 
 Post_sensitive_word_analyze_request::Post_sensitive_word_analyze_request()
 {
+    m_Keyword = utility::conversions::to_string_t("");
+    m_KeywordIsSet = false;
     m_KeywordsIsSet = false;
 }
 
@@ -35,6 +37,11 @@ void Post_sensitive_word_analyze_request::validate()
 web::json::value Post_sensitive_word_analyze_request::toJson() const
 {
     web::json::value val = web::json::value::object();
+    if(m_KeywordIsSet)
+    {   
+        
+        val[utility::conversions::to_string_t(_XPLATSTR("keyword"))] = ModelBase::toJson(m_Keyword);
+    }
     if(m_KeywordsIsSet)
     {   
         
@@ -47,6 +54,17 @@ web::json::value Post_sensitive_word_analyze_request::toJson() const
 bool Post_sensitive_word_analyze_request::fromJson(const web::json::value& val)
 {
     bool ok = true;
+    if(val.has_field(utility::conversions::to_string_t(_XPLATSTR("keyword"))))
+    {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t(_XPLATSTR("keyword")));
+        if(!fieldValue.is_null())
+        {
+            utility::string_t refVal_setKeyword;
+            ok &= ModelBase::fromJson(fieldValue, refVal_setKeyword);
+            setKeyword(refVal_setKeyword);
+            
+        }
+    }
     if(val.has_field(utility::conversions::to_string_t(_XPLATSTR("keywords"))))
     {
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t(_XPLATSTR("keywords")));
@@ -68,6 +86,10 @@ void Post_sensitive_word_analyze_request::toMultipart(std::shared_ptr<MultipartF
     {
         namePrefix += utility::conversions::to_string_t(_XPLATSTR("."));
     }
+    if(m_KeywordIsSet)
+    {
+        multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("keyword")), m_Keyword));
+    }
     if(m_KeywordsIsSet)
     {
         multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("keywords")), m_Keywords));
@@ -83,6 +105,12 @@ bool Post_sensitive_word_analyze_request::fromMultiPart(std::shared_ptr<Multipar
         namePrefix += utility::conversions::to_string_t(_XPLATSTR("."));
     }
 
+    if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("keyword"))))
+    {
+        utility::string_t refVal_setKeyword;
+        ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("keyword"))), refVal_setKeyword );
+        setKeyword(refVal_setKeyword);
+    }
     if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("keywords"))))
     {
         std::vector<utility::string_t> refVal_setKeywords;
@@ -93,6 +121,27 @@ bool Post_sensitive_word_analyze_request::fromMultiPart(std::shared_ptr<Multipar
 }
 
 
+utility::string_t Post_sensitive_word_analyze_request::getKeyword() const
+{
+    return m_Keyword;
+}
+
+
+void Post_sensitive_word_analyze_request::setKeyword(const utility::string_t& value)
+{
+    m_Keyword = value;
+    m_KeywordIsSet = true;
+}
+
+bool Post_sensitive_word_analyze_request::keywordIsSet() const
+{
+    return m_KeywordIsSet;
+}
+
+void Post_sensitive_word_analyze_request::unsetKeyword()
+{
+    m_KeywordIsSet = false;
+}
 std::vector<utility::string_t> Post_sensitive_word_analyze_request::getKeywords() const
 {
     return m_Keywords;

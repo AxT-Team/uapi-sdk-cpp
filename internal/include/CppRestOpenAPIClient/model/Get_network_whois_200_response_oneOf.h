@@ -57,6 +57,14 @@ public:
 
 
     /// <summary>
+    /// 域名当前是否已注册。未注册域名仍返回 HTTP 200，并保留原始 WHOIS 文本。
+    /// </summary>
+    bool isRegistered() const;
+    bool registeredIsSet() const;
+    void unsetRegistered();
+    void setRegistered(bool value);
+
+    /// <summary>
     /// WHOIS 原始文本，返回未经处理的原始 WHOIS 查询结果文本。
     /// </summary>
     utility::string_t getWhois() const;
@@ -66,6 +74,9 @@ public:
 
 
 protected:
+    bool m_Registered;
+    bool m_RegisteredIsSet;
+
     utility::string_t m_Whois;
     bool m_WhoisIsSet;
 

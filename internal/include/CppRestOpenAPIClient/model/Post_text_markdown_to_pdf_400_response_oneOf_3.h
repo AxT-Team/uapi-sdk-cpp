@@ -12,7 +12,7 @@
 /*
  * Post_text_markdown_to_pdf_400_response_oneOf_3.h
  *
- * 
+ * 图片地址不支持
  */
 
 #ifndef ORG_OPENAPITOOLS_CLIENT_MODEL_Post_text_markdown_to_pdf_400_response_oneOf_3_H_
@@ -30,6 +30,9 @@ namespace model {
 
 
 
+/// <summary>
+/// 图片地址不支持
+/// </summary>
 class  Post_text_markdown_to_pdf_400_response_oneOf_3
     : public ModelBase
 {

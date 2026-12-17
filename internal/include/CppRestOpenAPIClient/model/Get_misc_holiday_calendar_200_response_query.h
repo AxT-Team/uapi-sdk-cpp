@@ -105,6 +105,14 @@ public:
     void setNearbyLimit(int32_t value);
 
     /// <summary>
+    /// 节假日地区：CN（中国大陆）或 HK（香港）。
+    /// </summary>
+    utility::string_t getRegion() const;
+    bool regionIsSet() const;
+    void unsetRegion();
+    void setRegion(const utility::string_t& value);
+
+    /// <summary>
     /// 实际生效的时区。
     /// </summary>
     utility::string_t getTimezone() const;
@@ -139,6 +147,9 @@ protected:
 
     int32_t m_Nearby_limit;
     bool m_Nearby_limitIsSet;
+
+    utility::string_t m_Region;
+    bool m_RegionIsSet;
 
     utility::string_t m_Timezone;
     bool m_TimezoneIsSet;

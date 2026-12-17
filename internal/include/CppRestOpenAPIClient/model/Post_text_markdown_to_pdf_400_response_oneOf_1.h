@@ -12,7 +12,7 @@
 /*
  * Post_text_markdown_to_pdf_400_response_oneOf_1.h
  *
- * 
+ * 纸张参数错误
  */
 
 #ifndef ORG_OPENAPITOOLS_CLIENT_MODEL_Post_text_markdown_to_pdf_400_response_oneOf_1_H_
@@ -30,6 +30,9 @@ namespace model {
 
 
 
+/// <summary>
+/// 纸张参数错误
+/// </summary>
 class  Post_text_markdown_to_pdf_400_response_oneOf_1
     : public ModelBase
 {

@@ -60,6 +60,7 @@ public:
         PORN,
         FRAUD,
         INSULT,
+        POLITICAL,
     };
     enum class LabelEnum
     {

@@ -20,6 +20,8 @@ namespace model {
 
 Get_misc_phoneinfo_200_response::Get_misc_phoneinfo_200_response()
 {
+    m_Area_code = utility::conversions::to_string_t("");
+    m_Area_codeIsSet = false;
     m_City = utility::conversions::to_string_t("");
     m_CityIsSet = false;
     m_Province = utility::conversions::to_string_t("");
@@ -40,6 +42,11 @@ void Get_misc_phoneinfo_200_response::validate()
 web::json::value Get_misc_phoneinfo_200_response::toJson() const
 {
     web::json::value val = web::json::value::object();
+    if(m_Area_codeIsSet)
+    {   
+        
+        val[utility::conversions::to_string_t(_XPLATSTR("area_code"))] = ModelBase::toJson(m_Area_code);
+    }
     if(m_CityIsSet)
     {   
         
@@ -62,6 +69,17 @@ web::json::value Get_misc_phoneinfo_200_response::toJson() const
 bool Get_misc_phoneinfo_200_response::fromJson(const web::json::value& val)
 {
     bool ok = true;
+    if(val.has_field(utility::conversions::to_string_t(_XPLATSTR("area_code"))))
+    {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t(_XPLATSTR("area_code")));
+        if(!fieldValue.is_null())
+        {
+            utility::string_t refVal_setAreaCode;
+            ok &= ModelBase::fromJson(fieldValue, refVal_setAreaCode);
+            setAreaCode(refVal_setAreaCode);
+            
+        }
+    }
     if(val.has_field(utility::conversions::to_string_t(_XPLATSTR("city"))))
     {
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t(_XPLATSTR("city")));
@@ -105,6 +123,10 @@ void Get_misc_phoneinfo_200_response::toMultipart(std::shared_ptr<MultipartFormD
     {
         namePrefix += utility::conversions::to_string_t(_XPLATSTR("."));
     }
+    if(m_Area_codeIsSet)
+    {
+        multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("area_code")), m_Area_code));
+    }
     if(m_CityIsSet)
     {
         multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("city")), m_City));
@@ -128,6 +150,12 @@ bool Get_misc_phoneinfo_200_response::fromMultiPart(std::shared_ptr<MultipartFor
         namePrefix += utility::conversions::to_string_t(_XPLATSTR("."));
     }
 
+    if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("area_code"))))
+    {
+        utility::string_t refVal_setAreaCode;
+        ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("area_code"))), refVal_setAreaCode );
+        setAreaCode(refVal_setAreaCode);
+    }
     if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("city"))))
     {
         utility::string_t refVal_setCity;
@@ -150,6 +178,27 @@ bool Get_misc_phoneinfo_200_response::fromMultiPart(std::shared_ptr<MultipartFor
 }
 
 
+utility::string_t Get_misc_phoneinfo_200_response::getAreaCode() const
+{
+    return m_Area_code;
+}
+
+
+void Get_misc_phoneinfo_200_response::setAreaCode(const utility::string_t& value)
+{
+    m_Area_code = value;
+    m_Area_codeIsSet = true;
+}
+
+bool Get_misc_phoneinfo_200_response::areaCodeIsSet() const
+{
+    return m_Area_codeIsSet;
+}
+
+void Get_misc_phoneinfo_200_response::unsetArea_code()
+{
+    m_Area_codeIsSet = false;
+}
 utility::string_t Get_misc_phoneinfo_200_response::getCity() const
 {
     return m_City;

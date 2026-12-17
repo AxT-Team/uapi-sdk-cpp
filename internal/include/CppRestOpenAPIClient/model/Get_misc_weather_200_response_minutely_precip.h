@@ -12,7 +12,7 @@
 /*
  * Get_misc_weather_200_response_minutely_precip.h
  *
- * 分钟级降水预报（minutely&#x3D;true 时返回，仅国内城市可用，精确到2分钟）
+ * 分钟级降水预报（minutely&#x3D;true 时返回）。国内城市精确到2分钟，国际城市通常为15分钟粒度，部分欧洲城市可达5分钟
  */
 
 #ifndef ORG_OPENAPITOOLS_CLIENT_MODEL_Get_misc_weather_200_response_minutely_precip_H_
@@ -34,7 +34,7 @@ class Get_misc_weather_200_response_minutely_precip_data_inner;
 
 
 /// <summary>
-/// 分钟级降水预报（minutely&#x3D;true 时返回，仅国内城市可用，精确到2分钟）
+/// 分钟级降水预报（minutely&#x3D;true 时返回）。国内城市精确到2分钟，国际城市通常为15分钟粒度，部分欧洲城市可达5分钟
 /// </summary>
 class  Get_misc_weather_200_response_minutely_precip
     : public ModelBase
@@ -60,12 +60,20 @@ public:
 
 
     /// <summary>
-    /// 精确到2分钟的数据点
+    /// 分钟级降水数据点，相邻点间隔见 granularity_minutes
     /// </summary>
     std::vector<std::shared_ptr<Get_misc_weather_200_response_minutely_precip_data_inner>> getData() const;
     bool dataIsSet() const;
     void unsetData();
     void setData(const std::vector<std::shared_ptr<Get_misc_weather_200_response_minutely_precip_data_inner>>& value);
+
+    /// <summary>
+    /// 相邻数据点的时间间隔（分钟）。国内城市为1-2分钟，国际城市通常为15分钟，部分欧洲城市为5分钟
+    /// </summary>
+    double getGranularityMinutes() const;
+    bool granularityMinutesIsSet() const;
+    void unsetGranularity_minutes();
+    void setGranularityMinutes(double value);
 
     /// <summary>
     /// 降水描述
@@ -87,6 +95,9 @@ public:
 protected:
     std::vector<std::shared_ptr<Get_misc_weather_200_response_minutely_precip_data_inner>> m_Data;
     bool m_DataIsSet;
+
+    double m_Granularity_minutes;
+    bool m_Granularity_minutesIsSet;
 
     utility::string_t m_Summary;
     bool m_SummaryIsSet;

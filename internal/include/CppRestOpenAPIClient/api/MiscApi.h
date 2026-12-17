@@ -88,7 +88,7 @@ public:
     /// 程序员历史事件
     /// </summary>
     /// <remarks>
-    /// 想查看程序员历史上某个特定日期发生的大事件？指定月份和日期，我们就能告诉你！  ## 功能概述 通过指定月份和日期，获取该日发生的程序员相关历史事件。同样使用AI智能筛选，确保事件的相关性和重要性。
+    /// 想查看程序员历史上某个特定日期发生的大事件？指定月份和日期，我们就能告诉你！  ## 功能概述 这是一个“历史上的今天”接口：按你指定的月-日（&#x60;MM-DD&#x60;）索引，返回历史上各个年份在这一天发生的程序员与计算机领域事件集合，年份不作为查询条件。  ## 数据范围 收录自 1940 年代至今计算机、互联网与开源领域的重大历史事件，并持续收录近期里程碑，包括 2020 年以来的大模型与 AI 突破、知名开源项目与编程语言的重大版本、重要操作系统发布，以及知名漏洞披露和互联网故障等事件。每个事件都带有分类、标签和重要性评分。
     /// </remarks>
     /// <param name="month">月份，1-12之间的整数。</param>
     /// <param name="day">日期，1-31之间的整数。</param>
@@ -100,7 +100,7 @@ public:
     /// 程序员历史上的今天
     /// </summary>
     /// <remarks>
-    /// 想知道程序员历史上的今天发生了什么大事吗？这个接口告诉你答案！  ## 功能概述 我们使用AI智能筛选从海量历史事件中挑选出与程序员、计算机科学相关的重要事件。每个事件都经过重要性评分和相关性评分，确保内容质量。
+    /// 想知道程序员历史上的今天发生了什么大事吗？这个接口告诉你答案！  ## 功能概述 这是一个“历史上的今天”接口：按服务器当天的月-日（&#x60;MM-DD&#x60;）索引，返回历史上各个年份在这一天发生的程序员与计算机领域事件集合，并非只返回今年发生的事件。  ## 数据范围 收录自 1940 年代至今计算机、互联网与开源领域的重大历史事件，并持续收录近期里程碑，包括 2020 年以来的大模型与 AI 突破、知名开源项目与编程语言的重大版本、重要操作系统发布，以及知名漏洞披露和互联网故障等事件。每个事件都带有分类、标签和重要性评分。
     /// </remarks>
     pplx::task<std::shared_ptr<Get_history_programmer_today_200_response>> getHistoryProgrammerToday(
     ) const;
@@ -137,6 +137,7 @@ public:
     /// <param name="year">按年查询时填写这个参数，例如查某一年。格式：&#x60;YYYY&#x60;。和 &#x60;date&#x60;、&#x60;month&#x60; 三选一。 (optional, default to utility::conversions::to_string_t(&quot;&quot;))</param>
     /// <param name="timezone">时区名称，默认 Asia/Shanghai。 (optional, default to utility::conversions::to_string_t(&quot;&quot;))</param>
     /// <param name="holidayType">节日筛选类型，默认 all。 (optional, default to utility::conversions::to_string_t(&quot;&quot;))</param>
+    /// <param name="region">节假日地区，默认 CN（中国大陆）。传 HK 返回香港公众假期，目前覆盖 2025 至 2027 年。timezone 不会切换地区，查询香港假期需显式传 region&#x3D;HK。 (optional, default to utility::conversions::to_string_t(&quot;&quot;))</param>
     /// <param name="includeNearby">是否返回前后最近节日，仅 date 模式生效，默认 false。month/year 模式会忽略此参数。 (optional, default to false)</param>
     /// <param name="nearbyLimit">返回最近节日数量限制，默认 7，最大 30。仅 date 模式 + include_nearby&#x3D;true 生效。 (optional, default to 0)</param>
     /// <param name="excludePast">传 true 时，会过滤今天之前已经过去的节日。默认 false。 (optional, default to false)</param>
@@ -146,6 +147,7 @@ public:
         boost::optional<utility::string_t> year,
         boost::optional<utility::string_t> timezone,
         boost::optional<utility::string_t> holidayType,
+        boost::optional<utility::string_t> region,
         boost::optional<bool> includeNearby,
         boost::optional<int32_t> nearbyLimit,
         boost::optional<bool> excludePast
@@ -154,7 +156,7 @@ public:
     /// 查询热榜
     /// </summary>
     /// <remarks>
-    /// 想快速跟上网络热点？这个接口让你一网打尽各大主流平台的实时热榜/热搜！  ## 功能概述 你只需要指定一个平台类型，就能获取到该平台当前的热榜数据列表。每个热榜条目都包含标题、热度值和原始链接。非常适合用于制作信息聚合类应用或看板。  ## 三种使用模式  ### 默认模式 只传 &#x60;type&#x60; 参数，返回该平台当前的实时热榜。  ### 时光机模式 传 &#x60;type&#x60; + &#x60;time&#x60; 参数，返回指定时间附近最近可展示的历史热榜快照。  ### 搜索模式 传 &#x60;type&#x60; + &#x60;keyword&#x60; + &#x60;time_start&#x60; + &#x60;time_end&#x60; 参数，在指定历史时间范围内搜索包含关键词的热榜条目。可选传 &#x60;limit&#x60; 限制返回数量。
+    /// 想快速跟上网络热点？这个接口让你一网打尽各大主流平台的实时热榜/热搜！  ## 功能概述 你只需要指定一个平台类型，就能获取到该平台当前的热榜数据列表。每个热榜条目都包含标题、热度值和原始链接。非常适合用于制作信息聚合类应用或看板。  ## 三种使用模式  ### 默认模式 只传 &#x60;type&#x60; 参数，返回该平台当前的实时热榜。  ### 时光机模式 传 &#x60;type&#x60; + &#x60;time&#x60; 参数，返回指定时间附近最近可展示的历史热榜快照。  ### 搜索模式 传 &#x60;type&#x60; + &#x60;keyword&#x60; + &#x60;time_start&#x60; + &#x60;time_end&#x60; 参数，在指定历史时间范围内搜索包含关键词的热榜条目。可选传 &#x60;limit&#x60; 限制返回数量。  &gt; [!NOTE] &gt; 返回的 &#x60;update_time&#x60; 统一为 UTC 时间，采用 ISO 8601 格式并以 &#x60;Z&#x60; 结尾（例如 &#x60;2026-03-20T21:39:16.000Z&#x60;）。如需按北京时间展示，请自行 +8 小时。
     /// </remarks>
     /// <param name="type">你想要查询的热榜平台。请从[支持的平台列表](#enum-list)中选择。</param>
     /// <param name="time">时光机模式：毫秒时间戳，返回该时间附近最近可展示的历史热榜快照。不传则返回当前实时热榜。 (optional, default to 0L)</param>
@@ -212,7 +214,7 @@ public:
     /// 查询手机归属地
     /// </summary>
     /// <remarks>
-    /// 想知道一个手机号码来自哪里？是移动、联通还是电信？这个接口可以告诉你答案。  ## 功能概述 提供一个国内的手机号码，我们会查询并返回它的归属地（省份和城市）以及所属的运营商信息。
+    /// 想知道一个手机号码来自哪里？是移动、联通还是电信？这个接口可以告诉你答案。  ## 功能概述 提供一个国内的手机号码，我们会查询并返回它的归属地（省份和城市）、所属的运营商信息，以及归属城市的电话区号（&#x60;area_code&#x60;）。
     /// </remarks>
     /// <param name="phone">需要查询的11位中国大陆手机号码。</param>
     pplx::task<std::shared_ptr<Get_misc_phoneinfo_200_response>> getMiscPhoneinfo(
@@ -275,23 +277,25 @@ public:
     /// <param name="trackingNumber">快递单号，通常是一串10-20位的数字或字母数字组合。</param>
     /// <param name="carrierCode">快递公司编码（可选）。不填写时系统会自动识别，填写后可加快查询速度。 (optional, default to utility::conversions::to_string_t(&quot;&quot;))</param>
     /// <param name="phone">收件人手机尾号，4位数字（可选）。部分快递公司需要验证手机尾号才能查询详细物流信息。 (optional, default to utility::conversions::to_string_t(&quot;&quot;))</param>
+    /// <param name="refresh">是否重新获取最新物流信息。 (optional, default to false)</param>
     pplx::task<std::shared_ptr<Get_misc_tracking_query_200_response>> getMiscTrackingQuery(
         utility::string_t trackingNumber,
         boost::optional<utility::string_t> carrierCode,
-        boost::optional<utility::string_t> phone
+        boost::optional<utility::string_t> phone,
+        boost::optional<bool> refresh
     ) const;
     /// <summary>
     /// 查询天气
     /// </summary>
     /// <remarks>
-    /// 出门前，查一下天气总是个好习惯。这个接口为你提供精准、实时的天气数据，支持国内和国际城市。  ## 功能概述 这个接口支持三种查询方式： - 可以传 &#x60;adcode&#x60;，按行政区编码查询（优先级最高） - 可以传 &#x60;city&#x60;，按城市名称查询，支持中文（&#x60;北京&#x60;）和英文（&#x60;Tokyo&#x60;） - 两个都不传时，按客户端 IP 自动定位查询  支持 &#x60;lang&#x60; 参数，可选 &#x60;zh&#x60;（默认）和 &#x60;en&#x60;，城市名翻译覆盖 7000+ 城市。  ## 可选功能模块 - &#x60;extended&#x3D;true&#x60;：扩展气象字段（体感温度、能见度、气压、紫外线、空气质量及污染物分项数据） - &#x60;forecast&#x3D;true&#x60;：多天预报（最多7天，会额外返回每天的最高温度、最低温度，以及日出日落、风速等详细数据） - &#x60;hourly&#x3D;true&#x60;：逐小时预报（24小时） - &#x60;minutely&#x3D;true&#x60;：分钟级降水预报（仅国内城市，精确到2分钟） - &#x60;indices&#x3D;true&#x60;：18项生活指数（穿衣、紫外线、洗车、运动、花粉等）  ## 天气字段说明 &#x60;weather&#x60; 是天气现象文本，不是固定枚举。  常见值包括：晴、多云、阴、小雨、中雨、大雨、雷阵雨、小雪、中雪、大雪、雨夹雪、雾、霾、沙尘。  如果你的业务需要稳定的天气分类，建议使用 &#x60;weather_code&#x60; 进行映射。完整的天气图标代码请参考[天气图标代码表](#enum-list)。
+    /// 出门前，查一下天气总是个好习惯。这个接口为你提供精准、实时的天气数据，支持国内和国际城市。  ## 功能概述 这个接口支持三种查询方式： - 可以传 &#x60;adcode&#x60;，按行政区编码查询（优先级最高） - 可以传 &#x60;city&#x60;，按城市名称查询，支持中文（&#x60;北京&#x60;）和英文（&#x60;Tokyo&#x60;） - 两个都不传时，按客户端 IP 自动定位查询  支持 &#x60;lang&#x60; 参数，可选 &#x60;zh&#x60;（默认）和 &#x60;en&#x60;，城市名翻译覆盖 7000+ 城市。  ## 可选功能模块 - &#x60;extended&#x3D;true&#x60;：扩展气象字段（体感温度、能见度、气压、紫外线、空气质量及污染物分项数据） - &#x60;forecast&#x3D;true&#x60;：多天预报（最多7天，会额外返回每天的最高温度、最低温度，以及日出日落、风速等详细数据） - &#x60;hourly&#x3D;true&#x60;：逐小时预报（24小时） - &#x60;minutely&#x3D;true&#x60;：分钟级降水预报（国内城市精确到2分钟；国际城市通常为15分钟粒度，部分欧洲城市可达5分钟） - &#x60;indices&#x3D;true&#x60;：18项生活指数（穿衣、紫外线、洗车、运动、花粉等）  ## 天气字段说明 &#x60;weather&#x60; 是天气现象文本，不是固定枚举。  常见值包括：晴、多云、阴、小雨、中雨、大雨、雷阵雨、小雪、中雪、大雪、雨夹雪、雾、霾、沙尘。  如果你的业务需要稳定的天气分类，建议使用 &#x60;weather_code&#x60; 进行映射。完整的天气图标代码请参考[天气图标代码表](#enum-list)。
     /// </remarks>
     /// <param name="city">城市名称，支持中文（&#x60;北京&#x60;）和英文（&#x60;Tokyo&#x60;）。可选参数，不传时会尝试 IP 自动定位。 (optional, default to utility::conversions::to_string_t(&quot;&quot;))</param>
     /// <param name="adcode">城市行政区划代码（如 &#x60;110000&#x60;），优先级高于 city。可选参数，不传时会尝试 IP 自动定位。 (optional, default to utility::conversions::to_string_t(&quot;&quot;))</param>
     /// <param name="extended">返回扩展气象字段（体感温度、能见度、气压、紫外线、降水量、云量、空气质量指数及污染物分项数据）。 (optional, default to false)</param>
     /// <param name="forecast">返回多天预报数据（最多7天），含每天的最高温度、最低温度、白天夜间天气、风向风力、日出日落等。 (optional, default to false)</param>
     /// <param name="hourly">返回逐小时预报（24小时），含温度、天气、风向风速、湿度、降水概率等。 (optional, default to false)</param>
-    /// <param name="minutely">返回分钟级降水预报（仅国内城市），精确到2分钟。 (optional, default to false)</param>
+    /// <param name="minutely">返回分钟级降水预报。国内城市精确到2分钟，国际城市通常为15分钟粒度，实际间隔以 granularity_minutes 字段为准。 (optional, default to false)</param>
     /// <param name="indices">返回18项生活指数（穿衣、紫外线、洗车、晾晒、空调、感冒、运动、舒适度、出行、钓鱼、过敏、防晒、心情、啤酒、雨伞、交通、空气净化器、花粉）。 (optional, default to false)</param>
     /// <param name="lang">返回语言。&#x60;zh&#x60; 返回中文（默认），&#x60;en&#x60; 返回英文。城市名翻译覆盖 7000+ 城市。生活指数（&#x60;indices&#x60;）目前仅支持中文。 (optional, default to utility::conversions::to_string_t(&quot;&quot;))</param>
     pplx::task<std::shared_ptr<Get_misc_weather_200_response>> getMiscWeather(

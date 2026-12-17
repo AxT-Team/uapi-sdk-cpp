@@ -20,6 +20,8 @@ namespace model {
 
 Get_network_whois_200_response_oneOf::Get_network_whois_200_response_oneOf()
 {
+    m_Registered = false;
+    m_RegisteredIsSet = false;
     m_Whois = utility::conversions::to_string_t("");
     m_WhoisIsSet = false;
 }
@@ -36,6 +38,11 @@ void Get_network_whois_200_response_oneOf::validate()
 web::json::value Get_network_whois_200_response_oneOf::toJson() const
 {
     web::json::value val = web::json::value::object();
+    if(m_RegisteredIsSet)
+    {   
+        
+        val[utility::conversions::to_string_t(_XPLATSTR("registered"))] = ModelBase::toJson(m_Registered);
+    }
     if(m_WhoisIsSet)
     {   
         
@@ -48,6 +55,17 @@ web::json::value Get_network_whois_200_response_oneOf::toJson() const
 bool Get_network_whois_200_response_oneOf::fromJson(const web::json::value& val)
 {
     bool ok = true;
+    if(val.has_field(utility::conversions::to_string_t(_XPLATSTR("registered"))))
+    {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t(_XPLATSTR("registered")));
+        if(!fieldValue.is_null())
+        {
+            bool refVal_setRegistered;
+            ok &= ModelBase::fromJson(fieldValue, refVal_setRegistered);
+            setRegistered(refVal_setRegistered);
+            
+        }
+    }
     if(val.has_field(utility::conversions::to_string_t(_XPLATSTR("whois"))))
     {
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t(_XPLATSTR("whois")));
@@ -69,6 +87,10 @@ void Get_network_whois_200_response_oneOf::toMultipart(std::shared_ptr<Multipart
     {
         namePrefix += utility::conversions::to_string_t(_XPLATSTR("."));
     }
+    if(m_RegisteredIsSet)
+    {
+        multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("registered")), m_Registered));
+    }
     if(m_WhoisIsSet)
     {
         multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("whois")), m_Whois));
@@ -84,6 +106,12 @@ bool Get_network_whois_200_response_oneOf::fromMultiPart(std::shared_ptr<Multipa
         namePrefix += utility::conversions::to_string_t(_XPLATSTR("."));
     }
 
+    if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("registered"))))
+    {
+        bool refVal_setRegistered;
+        ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("registered"))), refVal_setRegistered );
+        setRegistered(refVal_setRegistered);
+    }
     if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("whois"))))
     {
         utility::string_t refVal_setWhois;
@@ -94,6 +122,26 @@ bool Get_network_whois_200_response_oneOf::fromMultiPart(std::shared_ptr<Multipa
 }
 
 
+bool Get_network_whois_200_response_oneOf::isRegistered() const
+{
+    return m_Registered;
+}
+
+void Get_network_whois_200_response_oneOf::setRegistered(bool value)
+{
+    m_Registered = value;
+    m_RegisteredIsSet = true;
+}
+
+bool Get_network_whois_200_response_oneOf::registeredIsSet() const
+{
+    return m_RegisteredIsSet;
+}
+
+void Get_network_whois_200_response_oneOf::unsetRegistered()
+{
+    m_RegisteredIsSet = false;
+}
 utility::string_t Get_network_whois_200_response_oneOf::getWhois() const
 {
     return m_Whois;

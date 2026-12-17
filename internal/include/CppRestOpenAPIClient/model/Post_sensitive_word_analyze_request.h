@@ -55,7 +55,15 @@ public:
 
 
     /// <summary>
-    /// 要分析的关键词列表，单次最多100个。单条关键词最多1,000字符，总字符数最多20,000。
+    /// 要分析的单个关键词。最长 1,000 字符。
+    /// </summary>
+    utility::string_t getKeyword() const;
+    bool keywordIsSet() const;
+    void unsetKeyword();
+    void setKeyword(const utility::string_t& value);
+
+    /// <summary>
+    /// 待分析的关键词列表（兼容批量模式，单条最多 1000 字符，整次请求合计最多 20000 字符；若同时传入 keyword 则优先使用 keyword）。
     /// </summary>
     std::vector<utility::string_t> getKeywords() const;
     bool keywordsIsSet() const;
@@ -64,6 +72,9 @@ public:
 
 
 protected:
+    utility::string_t m_Keyword;
+    bool m_KeywordIsSet;
+
     std::vector<utility::string_t> m_Keywords;
     bool m_KeywordsIsSet;
 

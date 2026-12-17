@@ -12,7 +12,7 @@
 /*
  * Post_text_markdown_to_pdf_400_response_oneOf_2.h
  *
- * 
+ * 包含原始 HTML
  */
 
 #ifndef ORG_OPENAPITOOLS_CLIENT_MODEL_Post_text_markdown_to_pdf_400_response_oneOf_2_H_
@@ -30,6 +30,9 @@ namespace model {
 
 
 
+/// <summary>
+/// 包含原始 HTML
+/// </summary>
 class  Post_text_markdown_to_pdf_400_response_oneOf_2
     : public ModelBase
 {

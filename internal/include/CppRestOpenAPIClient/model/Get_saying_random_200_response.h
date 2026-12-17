@@ -22,22 +22,22 @@
 
 #include "CppRestOpenAPIClient/ModelBase.h"
 
-#include "CppRestOpenAPIClient/model/________________daily___recommend___moment__scene.h"
-#include "CppRestOpenAPIClient/model/______random_.h"
-#include "CppRestOpenAPIClient/model/________________daily___recommend___moment_.h"
+#include "CppRestOpenAPIClient/model/Get_saying_random_200_response_oneOf_1.h"
+#include "CppRestOpenAPIClient/model/Get_saying_random_200_response_oneOf_authorinfo.h"
+#include "CppRestOpenAPIClient/model/Get_saying_random_200_response_oneOf.h"
+#include "CppRestOpenAPIClient/model/Get_saying_random_200_response_oneOf_1_item.h"
 #include <cpprest/details/basic_types.h>
-#include "CppRestOpenAPIClient/model/________________daily___recommend___moment__item.h"
-#include "CppRestOpenAPIClient/model/______random__authorinfo.h"
 #include <vector>
+#include "CppRestOpenAPIClient/model/Get_saying_random_200_response_oneOf_1_scene.h"
 
 namespace org {
 namespace openapitools {
 namespace client {
 namespace model {
 
-class ______random__authorinfo;
-class ________________daily___recommend___moment__item;
-class ________________daily___recommend___moment__scene;
+class Get_saying_random_200_response_oneOf_authorinfo;
+class Get_saying_random_200_response_oneOf_1_item;
+class Get_saying_random_200_response_oneOf_1_scene;
 
 
 class  Get_saying_random_200_response
@@ -81,7 +81,7 @@ public:
     /////////////////////////////////////////////
     /// Get_saying_random_200_response members
 
-    using VariantType = std::variant<________________daily___recommend___moment_, ______random_>;
+    using VariantType = std::variant<Get_saying_random_200_response_oneOf, Get_saying_random_200_response_oneOf_1>;
 
     const VariantType& getVariant() const;
     void setVariant(VariantType value);

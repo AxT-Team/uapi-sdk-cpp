@@ -12,7 +12,7 @@
 /*
  * Get_web_tomarkdown_async_status_200_response_anyOf_2.h
  *
- * 
+ * 任务完成
  */
 
 #ifndef ORG_OPENAPITOOLS_CLIENT_MODEL_Get_web_tomarkdown_async_status_200_response_anyOf_2_H_
@@ -32,6 +32,9 @@ namespace model {
 class Get_web_tomarkdown_async_status_200_response_anyOf_2_result;
 
 
+/// <summary>
+/// 任务完成
+/// </summary>
 class  Get_web_tomarkdown_async_status_200_response_anyOf_2
     : public ModelBase
 {

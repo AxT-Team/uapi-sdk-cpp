@@ -42,6 +42,8 @@ Get_social_qq_groupinfo_200_response::Get_social_qq_groupinfo_200_response()
     m_Group_memoIsSet = false;
     m_Group_name = utility::conversions::to_string_t("");
     m_Group_nameIsSet = false;
+    m_Join_qrcode = utility::conversions::to_string_t("");
+    m_Join_qrcodeIsSet = false;
     m_Join_url = utility::conversions::to_string_t("");
     m_Join_urlIsSet = false;
     m_Last_updated = utility::conversions::to_string_t("");
@@ -124,6 +126,11 @@ web::json::value Get_social_qq_groupinfo_200_response::toJson() const
     {   
         
         val[utility::conversions::to_string_t(_XPLATSTR("group_name"))] = ModelBase::toJson(m_Group_name);
+    }
+    if(m_Join_qrcodeIsSet)
+    {   
+        
+        val[utility::conversions::to_string_t(_XPLATSTR("join_qrcode"))] = ModelBase::toJson(m_Join_qrcode);
     }
     if(m_Join_urlIsSet)
     {   
@@ -288,6 +295,17 @@ bool Get_social_qq_groupinfo_200_response::fromJson(const web::json::value& val)
             
         }
     }
+    if(val.has_field(utility::conversions::to_string_t(_XPLATSTR("join_qrcode"))))
+    {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t(_XPLATSTR("join_qrcode")));
+        if(!fieldValue.is_null())
+        {
+            utility::string_t refVal_setJoinQrcode;
+            ok &= ModelBase::fromJson(fieldValue, refVal_setJoinQrcode);
+            setJoinQrcode(refVal_setJoinQrcode);
+            
+        }
+    }
     if(val.has_field(utility::conversions::to_string_t(_XPLATSTR("join_url"))))
     {
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t(_XPLATSTR("join_url")));
@@ -419,6 +437,10 @@ void Get_social_qq_groupinfo_200_response::toMultipart(std::shared_ptr<Multipart
     {
         multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("group_name")), m_Group_name));
     }
+    if(m_Join_qrcodeIsSet)
+    {
+        multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("join_qrcode")), m_Join_qrcode));
+    }
     if(m_Join_urlIsSet)
     {
         multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("join_url")), m_Join_url));
@@ -523,6 +545,12 @@ bool Get_social_qq_groupinfo_200_response::fromMultiPart(std::shared_ptr<Multipa
         utility::string_t refVal_setGroupName;
         ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("group_name"))), refVal_setGroupName );
         setGroupName(refVal_setGroupName);
+    }
+    if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("join_qrcode"))))
+    {
+        utility::string_t refVal_setJoinQrcode;
+        ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("join_qrcode"))), refVal_setJoinQrcode );
+        setJoinQrcode(refVal_setJoinQrcode);
     }
     if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("join_url"))))
     {
@@ -796,6 +824,27 @@ bool Get_social_qq_groupinfo_200_response::groupNameIsSet() const
 void Get_social_qq_groupinfo_200_response::unsetGroup_name()
 {
     m_Group_nameIsSet = false;
+}
+utility::string_t Get_social_qq_groupinfo_200_response::getJoinQrcode() const
+{
+    return m_Join_qrcode;
+}
+
+
+void Get_social_qq_groupinfo_200_response::setJoinQrcode(const utility::string_t& value)
+{
+    m_Join_qrcode = value;
+    m_Join_qrcodeIsSet = true;
+}
+
+bool Get_social_qq_groupinfo_200_response::joinQrcodeIsSet() const
+{
+    return m_Join_qrcodeIsSet;
+}
+
+void Get_social_qq_groupinfo_200_response::unsetJoin_qrcode()
+{
+    m_Join_qrcodeIsSet = false;
 }
 utility::string_t Get_social_qq_groupinfo_200_response::getJoinUrl() const
 {

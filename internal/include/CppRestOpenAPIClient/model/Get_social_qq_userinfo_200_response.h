@@ -23,6 +23,7 @@
 
 #include "CppRestOpenAPIClient/model/Get_social_qq_userinfo_200_response_privilege_icons.h"
 #include <cpprest/details/basic_types.h>
+#include "CppRestOpenAPIClient/AnyType.h"
 
 namespace org {
 namespace openapitools {
@@ -191,13 +192,13 @@ public:
     /// <summary>
     /// QQ等级。用户隐藏时返回 null
     /// </summary>
-    int32_t getQqLevel() const;
+    std::shared_ptr<AnyType> getQqLevel() const;
     bool qqLevelIsSet() const;
     void unsetQq_level();
-    void setQqLevel(int32_t value);
+    void setQqLevel(const std::shared_ptr<AnyType>& value);
 
     /// <summary>
-    /// 注册时间（ISO 8601格式）
+    /// QQ 注册时间（ISO 8601 格式）
     /// </summary>
     utility::string_t getRegTime() const;
     bool regTimeIsSet() const;
@@ -213,7 +214,7 @@ public:
     void setSex(const utility::string_t& value);
 
     /// <summary>
-    /// 腾讯影视会员等级（可选）
+    /// 腾讯影视会员等级（可选）。不需要额外传参；当上游未返回或等级为 0 时，该字段会省略
     /// </summary>
     int32_t getVideoVipLevel() const;
     bool videoVipLevelIsSet() const;
@@ -305,7 +306,7 @@ protected:
     utility::string_t m_Qq;
     bool m_QqIsSet;
 
-    int32_t m_Qq_level;
+    std::shared_ptr<AnyType> m_Qq_level;
     bool m_Qq_levelIsSet;
 
     utility::string_t m_Reg_time;

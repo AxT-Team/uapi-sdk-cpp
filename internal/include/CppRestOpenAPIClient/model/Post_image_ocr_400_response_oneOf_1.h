@@ -12,7 +12,7 @@
 /*
  * Post_image_ocr_400_response_oneOf_1.h
  *
- * 
+ * 输入源冲突
  */
 
 #ifndef ORG_OPENAPITOOLS_CLIENT_MODEL_Post_image_ocr_400_response_oneOf_1_H_
@@ -30,6 +30,9 @@ namespace model {
 
 
 
+/// <summary>
+/// 输入源冲突
+/// </summary>
 class  Post_image_ocr_400_response_oneOf_1
     : public ModelBase
 {

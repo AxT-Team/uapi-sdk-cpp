@@ -74,6 +74,49 @@ class Client {
 public:
     Client(std::string baseUrl = "https://uapis.cn", std::string tok = "", bool disableCache = false);
     const UapiError::ResponseMeta& lastResponseMeta() const { return lastMeta; }
+    struct AiAndModelsApi {
+        Client* c;
+        explicit AiAndModelsApi(Client* cli): c(cli) {}
+        std::string getAiModels(const std::map<std::string, std::string>& args = {}) {
+            std::string path = "/api/v1/ai/models";
+            std::map<std::string, std::string> query;
+            std::map<std::string, std::string> body;
+            std::optional<bool> disableCache;
+            if (auto it = args.find("q"); it != args.end()) query["q"] = it->second;
+            if (auto it = args.find("provider"); it != args.end()) query["provider"] = it->second;
+            if (auto it = args.find("type"); it != args.end()) query["type"] = it->second;
+            if (auto it = args.find("modality"); it != args.end()) query["modality"] = it->second;
+            if (auto it = args.find("capability"); it != args.end()) query["capability"] = it->second;
+            if (auto it = args.find("sort"); it != args.end()) query["sort"] = it->second;
+            if (auto it = args.find("order"); it != args.end()) query["order"] = it->second;
+            if (auto it = args.find("page"); it != args.end()) query["page"] = it->second;
+            if (auto it = args.find("limit"); it != args.end()) query["limit"] = it->second;
+            if (auto it = args.find("_t"); it != args.end()) query["_t"] = it->second;
+            if (auto it = args.find("disableCache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
+            if (!disableCache.has_value()) {
+                if (auto it = args.find("disable_cache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
+            }
+            return c->request("GET", path, query, body, disableCache, false, { });
+        }
+    };
+    AiAndModelsApi aiAndModels() { return AiAndModelsApi(this); }
+    struct BillingApi {
+        Client* c;
+        explicit BillingApi(Client* cli): c(cli) {}
+        std::string getBillingBalance(const std::map<std::string, std::string>& args = {}) {
+            std::string path = "/api/v1/billing/balance";
+            std::map<std::string, std::string> query;
+            std::map<std::string, std::string> body;
+            std::optional<bool> disableCache;
+            if (auto it = args.find("_t"); it != args.end()) query["_t"] = it->second;
+            if (auto it = args.find("disableCache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
+            if (!disableCache.has_value()) {
+                if (auto it = args.find("disable_cache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
+            }
+            return c->request("GET", path, query, body, disableCache, false, { });
+        }
+    };
+    BillingApi billing() { return BillingApi(this); }
     struct ClipzyZaiXianJianTieBanApi {
         Client* c;
         explicit ClipzyZaiXianJianTieBanApi(Client* cli): c(cli) {}
@@ -212,6 +255,21 @@ public:
             std::optional<bool> disableCache;
             if (auto it = args.find("word"); it != args.end()) query["word"] = it->second;
             if (auto it = args.find("lang"); it != args.end()) query["lang"] = it->second;
+            if (auto it = args.find("engine"); it != args.end()) query["engine"] = it->second;
+            if (auto it = args.find("_t"); it != args.end()) query["_t"] = it->second;
+            if (auto it = args.find("disableCache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
+            if (!disableCache.has_value()) {
+                if (auto it = args.find("disable_cache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
+            }
+            return c->request("GET", path, query, body, disableCache, false, { });
+        }
+        std::string getDictionarySuggest(const std::map<std::string, std::string>& args = {}) {
+            std::string path = "/api/v1/dictionary/suggest";
+            std::map<std::string, std::string> query;
+            std::map<std::string, std::string> body;
+            std::optional<bool> disableCache;
+            if (auto it = args.find("q"); it != args.end()) query["q"] = it->second;
+            if (auto it = args.find("limit"); it != args.end()) query["limit"] = it->second;
             if (auto it = args.find("_t"); it != args.end()) query["_t"] = it->second;
             if (auto it = args.find("disableCache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
             if (!disableCache.has_value()) {
@@ -221,6 +279,65 @@ public:
         }
     };
     DictionaryApi dictionary() { return DictionaryApi(this); }
+    struct FoodApi {
+        Client* c;
+        explicit FoodApi(Client* cli): c(cli) {}
+        std::string getFoodIngredient(const std::map<std::string, std::string>& args = {}) {
+            std::string path = "/api/v1/food/ingredient";
+            std::map<std::string, std::string> query;
+            std::map<std::string, std::string> body;
+            std::optional<bool> disableCache;
+            if (auto it = args.find("keyword"); it != args.end()) query["keyword"] = it->second;
+            if (auto it = args.find("page"); it != args.end()) query["page"] = it->second;
+            if (auto it = args.find("_t"); it != args.end()) query["_t"] = it->second;
+            if (auto it = args.find("disableCache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
+            if (!disableCache.has_value()) {
+                if (auto it = args.find("disable_cache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
+            }
+            return c->request("GET", path, query, body, disableCache, false, { });
+        }
+        std::string getFoodIngredientDetail(const std::map<std::string, std::string>& args = {}) {
+            std::string path = "/api/v1/food/ingredient/detail";
+            std::map<std::string, std::string> query;
+            std::map<std::string, std::string> body;
+            std::optional<bool> disableCache;
+            if (auto it = args.find("name"); it != args.end()) query["name"] = it->second;
+            if (auto it = args.find("code"); it != args.end()) query["code"] = it->second;
+            if (auto it = args.find("_t"); it != args.end()) query["_t"] = it->second;
+            if (auto it = args.find("disableCache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
+            if (!disableCache.has_value()) {
+                if (auto it = args.find("disable_cache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
+            }
+            return c->request("GET", path, query, body, disableCache, false, { });
+        }
+        std::string getFoodRecipe(const std::map<std::string, std::string>& args = {}) {
+            std::string path = "/api/v1/food/recipe";
+            std::map<std::string, std::string> query;
+            std::map<std::string, std::string> body;
+            std::optional<bool> disableCache;
+            if (auto it = args.find("keyword"); it != args.end()) query["keyword"] = it->second;
+            if (auto it = args.find("_t"); it != args.end()) query["_t"] = it->second;
+            if (auto it = args.find("disableCache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
+            if (!disableCache.has_value()) {
+                if (auto it = args.find("disable_cache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
+            }
+            return c->request("GET", path, query, body, disableCache, false, { });
+        }
+        std::string getFoodRecipeDetail(const std::map<std::string, std::string>& args = {}) {
+            std::string path = "/api/v1/food/recipe/detail";
+            std::map<std::string, std::string> query;
+            std::map<std::string, std::string> body;
+            std::optional<bool> disableCache;
+            if (auto it = args.find("id"); it != args.end()) query["id"] = it->second;
+            if (auto it = args.find("_t"); it != args.end()) query["_t"] = it->second;
+            if (auto it = args.find("disableCache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
+            if (!disableCache.has_value()) {
+                if (auto it = args.find("disable_cache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
+            }
+            return c->request("GET", path, query, body, disableCache, false, { });
+        }
+    };
+    FoodApi food() { return FoodApi(this); }
     struct GameApi {
         Client* c;
         explicit GameApi(Client* cli): c(cli) {}
@@ -229,6 +346,19 @@ public:
             std::map<std::string, std::string> query;
             std::map<std::string, std::string> body;
             std::optional<bool> disableCache;
+            if (auto it = args.find("_t"); it != args.end()) query["_t"] = it->second;
+            if (auto it = args.find("disableCache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
+            if (!disableCache.has_value()) {
+                if (auto it = args.find("disable_cache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
+            }
+            return c->request("GET", path, query, body, disableCache, false, { });
+        }
+        std::string getGameMinecraftBedrockstatus(const std::map<std::string, std::string>& args = {}) {
+            std::string path = "/api/v1/game/minecraft/bedrockstatus";
+            std::map<std::string, std::string> query;
+            std::map<std::string, std::string> body;
+            std::optional<bool> disableCache;
+            if (auto it = args.find("server"); it != args.end()) query["server"] = it->second;
             if (auto it = args.find("_t"); it != args.end()) query["_t"] = it->second;
             if (auto it = args.find("disableCache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
             if (!disableCache.has_value()) {
@@ -366,6 +496,7 @@ public:
             if (auto it = args.find("date"); it != args.end()) query["date"] = it->second;
             if (auto it = args.find("random"); it != args.end()) query["random"] = it->second;
             if (auto it = args.find("resolution"); it != args.end()) query["resolution"] = it->second;
+            if (auto it = args.find("market"); it != args.end()) query["market"] = it->second;
             if (auto it = args.find("format"); it != args.end()) query["format"] = it->second;
             if (auto it = args.find("_t"); it != args.end()) query["_t"] = it->second;
             if (auto it = args.find("disableCache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
@@ -484,6 +615,29 @@ public:
             }
             if (auto it = args.find("imageData"); it != args.end()) body["imageData"] = it->second;
             return c->request("POST", path, query, body, disableCache, false, { });
+        }
+        std::string postImageMatting(const std::map<std::string, std::string>& args = {}) {
+            std::string path = "/api/v1/image/matting";
+            std::map<std::string, std::string> query;
+            std::map<std::string, std::string> body;
+            std::optional<bool> disableCache;
+            if (auto it = args.find("_t"); it != args.end()) query["_t"] = it->second;
+            if (auto it = args.find("disableCache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
+            if (!disableCache.has_value()) {
+                if (auto it = args.find("disable_cache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
+            }
+            if (auto it = args.find("background_color"); it != args.end()) body["background_color"] = it->second;
+            if (auto it = args.find("feather_px"); it != args.end()) body["feather_px"] = it->second;
+            if (auto it = args.find("file"); it != args.end()) body["file"] = it->second;
+            if (auto it = args.find("image_base64"); it != args.end()) body["image_base64"] = it->second;
+            if (auto it = args.find("image_name"); it != args.end()) body["image_name"] = it->second;
+            if (auto it = args.find("jpeg_quality"); it != args.end()) body["jpeg_quality"] = it->second;
+            if (auto it = args.find("model"); it != args.end()) body["model"] = it->second;
+            if (auto it = args.find("out_format"); it != args.end()) body["out_format"] = it->second;
+            if (auto it = args.find("output"); it != args.end()) body["output"] = it->second;
+            if (auto it = args.find("threshold"); it != args.end()) body["threshold"] = it->second;
+            if (auto it = args.find("url"); it != args.end()) body["url"] = it->second;
+            return c->request("POST", path, query, body, disableCache, true, {"file" });
         }
         std::string postImageMotou(const std::map<std::string, std::string>& args = {}) {
             std::string path = "/api/v1/image/motou";
@@ -624,6 +778,7 @@ public:
             if (auto it = args.find("year"); it != args.end()) query["year"] = it->second;
             if (auto it = args.find("timezone"); it != args.end()) query["timezone"] = it->second;
             if (auto it = args.find("holiday_type"); it != args.end()) query["holiday_type"] = it->second;
+            if (auto it = args.find("region"); it != args.end()) query["region"] = it->second;
             if (auto it = args.find("include_nearby"); it != args.end()) query["include_nearby"] = it->second;
             if (auto it = args.find("nearby_limit"); it != args.end()) query["nearby_limit"] = it->second;
             if (auto it = args.find("exclude_past"); it != args.end()) query["exclude_past"] = it->second;
@@ -772,6 +927,7 @@ public:
             if (auto it = args.find("tracking_number"); it != args.end()) query["tracking_number"] = it->second;
             if (auto it = args.find("carrier_code"); it != args.end()) query["carrier_code"] = it->second;
             if (auto it = args.find("phone"); it != args.end()) query["phone"] = it->second;
+            if (auto it = args.find("refresh"); it != args.end()) query["refresh"] = it->second;
             if (auto it = args.find("_t"); it != args.end()) query["_t"] = it->second;
             if (auto it = args.find("disableCache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
             if (!disableCache.has_value()) {
@@ -1001,6 +1157,49 @@ public:
             }
             return c->request("GET", path, query, body, disableCache, false, { });
         }
+        std::string getSayingDaily(const std::map<std::string, std::string>& args = {}) {
+            std::string path = "/api/v1/saying/daily";
+            std::map<std::string, std::string> query;
+            std::map<std::string, std::string> body;
+            std::optional<bool> disableCache;
+            if (auto it = args.find("source"); it != args.end()) query["source"] = it->second;
+            if (auto it = args.find("category"); it != args.end()) query["category"] = it->second;
+            if (auto it = args.find("tag"); it != args.end()) query["tag"] = it->second;
+            if (auto it = args.find("_t"); it != args.end()) query["_t"] = it->second;
+            if (auto it = args.find("disableCache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
+            if (!disableCache.has_value()) {
+                if (auto it = args.find("disable_cache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
+            }
+            return c->request("GET", path, query, body, disableCache, false, { });
+        }
+        std::string getSayingList(const std::map<std::string, std::string>& args = {}) {
+            std::string path = "/api/v1/saying/list";
+            std::map<std::string, std::string> query;
+            std::map<std::string, std::string> body;
+            std::optional<bool> disableCache;
+            if (auto it = args.find("source"); it != args.end()) query["source"] = it->second;
+            if (auto it = args.find("_t"); it != args.end()) query["_t"] = it->second;
+            if (auto it = args.find("disableCache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
+            if (!disableCache.has_value()) {
+                if (auto it = args.find("disable_cache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
+            }
+            return c->request("GET", path, query, body, disableCache, false, { });
+        }
+        std::string getSayingMoment(const std::map<std::string, std::string>& args = {}) {
+            std::string path = "/api/v1/saying/moment";
+            std::map<std::string, std::string> query;
+            std::map<std::string, std::string> body;
+            std::optional<bool> disableCache;
+            if (auto it = args.find("source"); it != args.end()) query["source"] = it->second;
+            if (auto it = args.find("category"); it != args.end()) query["category"] = it->second;
+            if (auto it = args.find("tag"); it != args.end()) query["tag"] = it->second;
+            if (auto it = args.find("_t"); it != args.end()) query["_t"] = it->second;
+            if (auto it = args.find("disableCache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
+            if (!disableCache.has_value()) {
+                if (auto it = args.find("disable_cache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
+            }
+            return c->request("GET", path, query, body, disableCache, false, { });
+        }
         std::string getSayingRandom(const std::map<std::string, std::string>& args = {}) {
             std::string path = "/api/v1/saying/random";
             std::map<std::string, std::string> query;
@@ -1017,6 +1216,39 @@ public:
                 if (auto it = args.find("disable_cache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
             }
             return c->request("GET", path, query, body, disableCache, false, { });
+        }
+        std::string getSayingRecommend(const std::map<std::string, std::string>& args = {}) {
+            std::string path = "/api/v1/saying/recommend";
+            std::map<std::string, std::string> query;
+            std::map<std::string, std::string> body;
+            std::optional<bool> disableCache;
+            if (auto it = args.find("scene"); it != args.end()) query["scene"] = it->second;
+            if (auto it = args.find("source"); it != args.end()) query["source"] = it->second;
+            if (auto it = args.find("category"); it != args.end()) query["category"] = it->second;
+            if (auto it = args.find("tag"); it != args.end()) query["tag"] = it->second;
+            if (auto it = args.find("_t"); it != args.end()) query["_t"] = it->second;
+            if (auto it = args.find("disableCache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
+            if (!disableCache.has_value()) {
+                if (auto it = args.find("disable_cache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
+            }
+            return c->request("GET", path, query, body, disableCache, false, { });
+        }
+        std::string postSayingMatch(const std::map<std::string, std::string>& args = {}) {
+            std::string path = "/api/v1/saying/match";
+            std::map<std::string, std::string> query;
+            std::map<std::string, std::string> body;
+            std::optional<bool> disableCache;
+            if (auto it = args.find("_t"); it != args.end()) query["_t"] = it->second;
+            if (auto it = args.find("disableCache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
+            if (!disableCache.has_value()) {
+                if (auto it = args.find("disable_cache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
+            }
+            if (auto it = args.find("category"); it != args.end()) body["category"] = it->second;
+            if (auto it = args.find("limit"); it != args.end()) body["limit"] = it->second;
+            if (auto it = args.find("source"); it != args.end()) body["source"] = it->second;
+            if (auto it = args.find("tag"); it != args.end()) body["tag"] = it->second;
+            if (auto it = args.find("text"); it != args.end()) body["text"] = it->second;
+            return c->request("POST", path, query, body, disableCache, false, { });
         }
     };
     PoemApi poem() { return PoemApi(this); }
@@ -1219,6 +1451,31 @@ public:
     struct StatusApi {
         Client* c;
         explicit StatusApi(Client* cli): c(cli) {}
+        std::string getStatusInfo(const std::map<std::string, std::string>& args = {}) {
+            std::string path = "/api/v1/status/info";
+            std::map<std::string, std::string> query;
+            std::map<std::string, std::string> body;
+            std::optional<bool> disableCache;
+            if (auto it = args.find("_t"); it != args.end()) query["_t"] = it->second;
+            if (auto it = args.find("disableCache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
+            if (!disableCache.has_value()) {
+                if (auto it = args.find("disable_cache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
+            }
+            return c->request("GET", path, query, body, disableCache, false, { });
+        }
+        std::string getStatusOverview(const std::map<std::string, std::string>& args = {}) {
+            std::string path = "/api/v1/status/overview";
+            std::map<std::string, std::string> query;
+            std::map<std::string, std::string> body;
+            std::optional<bool> disableCache;
+            if (auto it = args.find("days"); it != args.end()) query["days"] = it->second;
+            if (auto it = args.find("_t"); it != args.end()) query["_t"] = it->second;
+            if (auto it = args.find("disableCache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
+            if (!disableCache.has_value()) {
+                if (auto it = args.find("disable_cache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
+            }
+            return c->request("GET", path, query, body, disableCache, false, { });
+        }
         std::string getStatusRatelimit(const std::map<std::string, std::string>& args = {}) {
             std::string path = "/api/v1/status/ratelimit";
             std::map<std::string, std::string> query;
@@ -1562,6 +1819,29 @@ public:
         }
     };
     WebparseApi webparse() { return WebparseApi(this); }
+    struct DaiMaZhiXingApi {
+        Client* c;
+        explicit DaiMaZhiXingApi(Client* cli): c(cli) {}
+        std::string postExecutionRun(const std::map<std::string, std::string>& args = {}) {
+            std::string path = "/api/v1/execution/run";
+            std::map<std::string, std::string> query;
+            std::map<std::string, std::string> body;
+            std::optional<bool> disableCache;
+            if (auto it = args.find("_t"); it != args.end()) query["_t"] = it->second;
+            if (auto it = args.find("disableCache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
+            if (!disableCache.has_value()) {
+                if (auto it = args.find("disable_cache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
+            }
+            if (auto it = args.find("code"); it != args.end()) body["code"] = it->second;
+            if (auto it = args.find("language"); it != args.end()) body["language"] = it->second;
+            if (auto it = args.find("network"); it != args.end()) body["network"] = it->second;
+            if (auto it = args.find("packs"); it != args.end()) body["packs"] = it->second;
+            if (auto it = args.find("stdin"); it != args.end()) body["stdin"] = it->second;
+            if (auto it = args.find("timeout_ms"); it != args.end()) body["timeout_ms"] = it->second;
+            return c->request("POST", path, query, body, disableCache, false, { });
+        }
+    };
+    DaiMaZhiXingApi daiMaZhiXing() { return DaiMaZhiXingApi(this); }
     struct MinGanCiShiBieApi {
         Client* c;
         explicit MinGanCiShiBieApi(Client* cli): c(cli) {}
@@ -1588,6 +1868,7 @@ public:
             if (!disableCache.has_value()) {
                 if (auto it = args.find("disable_cache"); it != args.end()) disableCache = Client::parseOptionalBool(it->second);
             }
+            if (auto it = args.find("keyword"); it != args.end()) body["keyword"] = it->second;
             if (auto it = args.find("keywords"); it != args.end()) body["keywords"] = it->second;
             return c->request("POST", path, query, body, disableCache, false, { });
         }

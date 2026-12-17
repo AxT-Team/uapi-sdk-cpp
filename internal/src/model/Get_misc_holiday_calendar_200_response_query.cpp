@@ -32,6 +32,8 @@ Get_misc_holiday_calendar_200_response_query::Get_misc_holiday_calendar_200_resp
     m_MonthIsSet = false;
     m_Nearby_limit = 0;
     m_Nearby_limitIsSet = false;
+    m_Region = utility::conversions::to_string_t("");
+    m_RegionIsSet = false;
     m_Timezone = utility::conversions::to_string_t("");
     m_TimezoneIsSet = false;
     m_Year = utility::conversions::to_string_t("");
@@ -79,6 +81,11 @@ web::json::value Get_misc_holiday_calendar_200_response_query::toJson() const
     {   
         
         val[utility::conversions::to_string_t(_XPLATSTR("nearby_limit"))] = ModelBase::toJson(m_Nearby_limit);
+    }
+    if(m_RegionIsSet)
+    {   
+        
+        val[utility::conversions::to_string_t(_XPLATSTR("region"))] = ModelBase::toJson(m_Region);
     }
     if(m_TimezoneIsSet)
     {   
@@ -163,6 +170,17 @@ bool Get_misc_holiday_calendar_200_response_query::fromJson(const web::json::val
             
         }
     }
+    if(val.has_field(utility::conversions::to_string_t(_XPLATSTR("region"))))
+    {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t(_XPLATSTR("region")));
+        if(!fieldValue.is_null())
+        {
+            utility::string_t refVal_setRegion;
+            ok &= ModelBase::fromJson(fieldValue, refVal_setRegion);
+            setRegion(refVal_setRegion);
+            
+        }
+    }
     if(val.has_field(utility::conversions::to_string_t(_XPLATSTR("timezone"))))
     {
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t(_XPLATSTR("timezone")));
@@ -219,6 +237,10 @@ void Get_misc_holiday_calendar_200_response_query::toMultipart(std::shared_ptr<M
     {
         multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("nearby_limit")), m_Nearby_limit));
     }
+    if(m_RegionIsSet)
+    {
+        multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("region")), m_Region));
+    }
     if(m_TimezoneIsSet)
     {
         multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("timezone")), m_Timezone));
@@ -273,6 +295,12 @@ bool Get_misc_holiday_calendar_200_response_query::fromMultiPart(std::shared_ptr
         int32_t refVal_setNearbyLimit;
         ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("nearby_limit"))), refVal_setNearbyLimit );
         setNearbyLimit(refVal_setNearbyLimit);
+    }
+    if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("region"))))
+    {
+        utility::string_t refVal_setRegion;
+        ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("region"))), refVal_setRegion );
+        setRegion(refVal_setRegion);
     }
     if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("timezone"))))
     {
@@ -412,6 +440,27 @@ bool Get_misc_holiday_calendar_200_response_query::nearbyLimitIsSet() const
 void Get_misc_holiday_calendar_200_response_query::unsetNearby_limit()
 {
     m_Nearby_limitIsSet = false;
+}
+utility::string_t Get_misc_holiday_calendar_200_response_query::getRegion() const
+{
+    return m_Region;
+}
+
+
+void Get_misc_holiday_calendar_200_response_query::setRegion(const utility::string_t& value)
+{
+    m_Region = value;
+    m_RegionIsSet = true;
+}
+
+bool Get_misc_holiday_calendar_200_response_query::regionIsSet() const
+{
+    return m_RegionIsSet;
+}
+
+void Get_misc_holiday_calendar_200_response_query::unsetRegion()
+{
+    m_RegionIsSet = false;
 }
 utility::string_t Get_misc_holiday_calendar_200_response_query::getTimezone() const
 {

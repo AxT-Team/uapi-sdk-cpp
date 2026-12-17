@@ -204,6 +204,10 @@ Post_sensitive_word_analyze_200_response_results_inner::CategoryEnum Post_sensit
         return CategoryEnum::INSULT;
     }
     
+    if (value == utility::conversions::to_string_t("political")) {
+        return CategoryEnum::POLITICAL;
+    }
+    
     throw std::invalid_argument("Invalid value for conversion to CategoryEnum");
 }
 
@@ -222,6 +226,8 @@ const utility::string_t Post_sensitive_word_analyze_200_response_results_inner::
         case CategoryEnum::FRAUD: return utility::conversions::to_string_t("fraud");
         
         case CategoryEnum::INSULT: return utility::conversions::to_string_t("insult");
+        
+        case CategoryEnum::POLITICAL: return utility::conversions::to_string_t("political");
         
     }
 }

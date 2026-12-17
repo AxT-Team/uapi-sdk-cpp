@@ -12,7 +12,7 @@
 /*
  * Get_web_tomarkdown_async_status_200_response_anyOf_3.h
  *
- * 
+ * 任务失败
  */
 
 #ifndef ORG_OPENAPITOOLS_CLIENT_MODEL_Get_web_tomarkdown_async_status_200_response_anyOf_3_H_
@@ -30,6 +30,9 @@ namespace model {
 
 
 
+/// <summary>
+/// 任务失败
+/// </summary>
 class  Get_web_tomarkdown_async_status_200_response_anyOf_3
     : public ModelBase
 {

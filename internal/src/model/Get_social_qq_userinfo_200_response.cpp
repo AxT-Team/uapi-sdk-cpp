@@ -53,7 +53,6 @@ Get_social_qq_userinfo_200_response::Get_social_qq_userinfo_200_response()
     m_QidIsSet = false;
     m_Qq = utility::conversions::to_string_t("");
     m_QqIsSet = false;
-    m_Qq_level = 0;
     m_Qq_levelIsSet = false;
     m_Reg_time = utility::conversions::to_string_t("");
     m_Reg_timeIsSet = false;
@@ -407,7 +406,7 @@ bool Get_social_qq_userinfo_200_response::fromJson(const web::json::value& val)
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t(_XPLATSTR("qq_level")));
         if(!fieldValue.is_null())
         {
-            int32_t refVal_setQqLevel;
+            std::shared_ptr<AnyType> refVal_setQqLevel;
             ok &= ModelBase::fromJson(fieldValue, refVal_setQqLevel);
             setQqLevel(refVal_setQqLevel);
             
@@ -715,7 +714,7 @@ bool Get_social_qq_userinfo_200_response::fromMultiPart(std::shared_ptr<Multipar
     }
     if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("qq_level"))))
     {
-        int32_t refVal_setQqLevel;
+        std::shared_ptr<AnyType> refVal_setQqLevel;
         ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("qq_level"))), refVal_setQqLevel );
         setQqLevel(refVal_setQqLevel);
     }
@@ -1114,12 +1113,13 @@ void Get_social_qq_userinfo_200_response::unsetQq()
 {
     m_QqIsSet = false;
 }
-int32_t Get_social_qq_userinfo_200_response::getQqLevel() const
+std::shared_ptr<AnyType> Get_social_qq_userinfo_200_response::getQqLevel() const
 {
     return m_Qq_level;
 }
 
-void Get_social_qq_userinfo_200_response::setQqLevel(int32_t value)
+
+void Get_social_qq_userinfo_200_response::setQqLevel(const std::shared_ptr<AnyType>& value)
 {
     m_Qq_level = value;
     m_Qq_levelIsSet = true;
